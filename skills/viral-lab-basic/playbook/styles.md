@@ -1,0 +1,18 @@
+# Style guide — which engine for which idea
+- **pixel** — anything inside the body or too small to see: cells, venom, microbes, nerves, healing. Strength: thousands of particles, cause→effect clarity. 60 fps, silent by default.
+- **pixel-science** — what happens inside a *thing*: popcorn, a football, a lock, a phone screen, a soda can. Strength: cut-away → molecules → climax with a live number; comes with sound. Same pixel engine, but never for the human body (that is `pixel`).
+- **3d** — real objects and how they work: machines, instruments, space, architecture. Strength: premium cinematic look, exploded views, real SFX.
+- **motion** — numbers, comparisons, lists, myths, quick facts. Strength: fastest to produce, very high retention with counters and kinetic type.
+- **paper** — stories: origins, inventions, history, culture, kids. Strength: warmth and charm, unique look in Arabic feeds.
+- **maps** — anything with "where": journeys, empires, trade, battles, migrations. Strength: real geography, years and routes make history concrete.
+- **ornament** — Islamic & Arab heritage, scientists, Ramadan/Eid, Arabic language. Strength: instantly "ours", gold calligraphy writes itself, patterns bloom.
+- **whiteboard** — explanations with logic steps (why/how), money and study concepts. Strength: trust and clarity; the pen keeps eyes on screen.
+- **kinetic** — psychology, quotes, punchy claims, tips. Strength: cheapest and fastest; the words themselves are the hook; works muted.
+- **infographic** — statistics and rankings. Strength: "data you can feel" (100 people, bar races); highly shareable.
+- **comics** — X vs Y, myth vs fact, food and everyday science, kids. Strength: characters and humour → comments ("فريق مين؟").
+- **stitch** («غُرزة») — the lab's own signature look: the whole video is embroidered on cloth by one thread; pictures live in the stitches, then the thread is pulled and the scene unravels into the next. Strength: recognisable in one second, a natural «شو هاد؟» in the comments, a loop that closes (the border ends where it began), and `side: "back"` turns the cloth over for the secret. Heritage, identity, family stories, handmade products, or any idea that needs its own stamp. 5–8 words a scene.
+- **living** — prophets' and Quran stories, silent, ready for a voice-over and captions added later. Strength: one constant golden identity for a whole series; the prophet is only ever light.
+- **fresco** («الجدارية الحية») — prophets' stories, season 2: daylight, mineral pigments soaking into plaster, the caption lights up with the voice. Gold is never a pigment, so the first gold on screen is always the prophet's light. Each story gets one accent pigment (Hud: ochre and storm grey, Salih: rose rock, Yusuf: Nile green and wheat).
+- **edit** — the user already recorded something: a talking video or a voice note. Strength: their real voice and face, words on the beat, their own colours; ready in minutes. 18 looks: `lab.py edit NAME --look all` shows them on the recording itself. Calm or sad talk → night, cinema · numbers → numbers · a story → doc, manuscript · fun → comic, chat · explaining → board, notebook, split · a bold idea, a brand, a hook → dot, neon, magazine. A launch or "how I made it" → any look with `--screen laptop`.
+- **ai** — POV time travel, talking objects, micro-dramas, what-if, ASMR. Strength: cinematic visuals of anything; needs consistency + disclosure.
+**Hybrid examples:** maps hook → paper story; motion number cards inside a 3d reel; pixel interior + 3d exterior; kinetic hook → whiteboard explanation; comics characters inside an infographic; ai POV b-roll + ornament titles.

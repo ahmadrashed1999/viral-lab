@@ -1,0 +1,14 @@
+{
+ "channel": "Viral Lab",
+ "handle": "@your.handle",
+ "accent": "#ffd23f",
+ "accent2": "#ff3d6e",
+ "bg": "#0b0d14",
+ "text": "#ffffff",
+ "caption_font": "Cairo-900",
+ "title_font": "Cairo-900",
+ "watermark": "on",
+ "watermark_pos": "top-left",
+ "outro": "تابع للمزيد",
+ "cta": "اكتب رأيك بالتعليقات"
+}

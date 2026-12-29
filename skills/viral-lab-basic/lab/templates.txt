@@ -1,0 +1,62 @@
+=== brief.md
+# Brief
+- Topic:
+- Platform(s): TikTok / Reels / Shorts / YouTube (long)
+- Length: (15 / 30 / 45 / 60 s)
+- Language & dialect: (Levantine / Gulf / Egyptian / فصحى مبسطة)
+- Style: pixel | 3d | motion | paper | maps   (director decides if empty)
+- Audio: full (SFX + music) | silent (voice-over added later) | AI voice (ElevenLabs)
+- Series / brand: (handle, accent colour — none = no branding)
+- Must include / must avoid:
+=== facts.md
+# Facts (researcher) — only sourced, checked claims go on screen
+| # | claim (as it will appear) | number | source (title + link) | confidence |
+|---|---|---|---|---|
+The surprising number:
+Things that sound true but are NOT (avoid):
+=== hooks.md
+# Hooks (hook lab) — 10 candidates, scored /10 on: curiosity gap, specificity, emotion, visual payoff in 1 s, honesty
+| # | hook text (caption) | first-second visual | formula | score |
+|---|---|---|---|---|
+Chosen A: 
+Chosen B (A/B test variant):
+=== script.md
+# Script (scriptwriter) — timed captions, ≤ 10 words each, *key* words marked
+| t0 | t1 | caption | beat (hook / reveal / mechanism / twist / payoff / loop) | re-hook? |
+|---|---|---|---|---|
+Ending line that loops to the start:
+=== shotlist.md
+# Shot list (director)
+| t0 | t1 | shot | camera | motion / effect | label | sound |
+|---|---|---|---|---|---|---|
+Transitions:
+Climax moment:
+=== post.md
+# Post (publisher)
+## TikTok
+Title/first line:
+Caption:
+Hashtags (3-5, mix broad + niche):
+## Instagram Reels
+Caption:
+Hashtags:
+## YouTube Shorts
+Title (≤ 60 chars, hook + keyword):
+Description:
+## Cover frame (t = ):
+## Best time to post (audience time zone):
+## Pinned comment (question that invites replies):
+=== review.md
+# Review (critic) — independent pass, PASS / FIX per line
+| check | result | note |
+|---|---|---|
+| Hook readable & intriguing in 1 s without sound | | |
+| A visual change every 2-4 s, no dead frames | | |
+| Every fact matches facts.md | | |
+| Arabic: spelling, joining, RTL order, numbers + units, no clipping | | |
+| Captions never cover the subject or the platform UI (right column, bottom 380 px) | | |
+| Climax is the strongest frame | | |
+| Ending loops / ends with a reason to rewatch or comment | | |
+| Sound: hits land on cuts, loudness ≈ -14 LUFS, no clipping | | |
+| Specs: resolution, fps, duration, size limit, audio yes/no as briefed | | |
+Verdict:

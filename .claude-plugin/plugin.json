@@ -1,0 +1,10 @@
+{
+  "name": "viral-lab-basic",
+  "version": "1.0.0",
+  "description": "Arabic-first studio for short videos (TikTok, Reels, Shorts): idea, hooks, script, 8 visual styles, sound, review and a control panel.",
+  "author": {
+    "name": "Ahmad Albarghash",
+    "url": "https://ahmadalbarghash.tech/"
+  },
+  "homepage": "https://ahmadalbarghash.tech/vskill/"
+}

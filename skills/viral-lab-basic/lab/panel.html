@@ -1,0 +1,388 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Viral Lab — لوحة التحكم</title>
+<meta name="claude:search" content="Control panel for a short-video production lab, in Arabic, right to left. It shows real example clips for every visual style, idea banks per niche as a board of columns from idea to published, a 30-day posting calendar, video projects, clients, a brand kit editor with a live phone preview, settings and an analytics table. Light interface with a cobalt blue field and lime accent, similar to a content planner or kanban board.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Alexandria:wght@500;600;700&family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+@font-face{font-family:LabLocal;font-weight:400;src:url(fonts/Cairo-400.ttf)}@font-face{font-family:LabLocal;font-weight:700;src:url(fonts/Cairo-700.ttf)}
+:root{color-scheme:light dark;--bg:light-dark(#f4f4f1,#101116);--card:light-dark(#fff,#191b22);--soft:light-dark(#ecece7,#23262f);--line:light-dark(#dfdfd8,#2f323d);--text:light-dark(#101116,#f2f2ee);--mute:light-dark(#62646e,#a2a5b1);
+--acc:light-dark(#2a35e0,#8b93ff);--on:light-dark(#fff,#101116);--field:#2a35e0;--lime:#dff250;--good:light-dark(#0d7a4b,#5fd6a0);--bad:light-dark(#c42b3a,#ff8b95);--r:16px;--h:Alexandria,LabLocal,system-ui,sans-serif}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}html,body{margin:0;overflow-x:clip}
+body{background:var(--bg);color:var(--text);font:15.5px/1.65 "IBM Plex Sans Arabic",LabLocal,system-ui,sans-serif;min-height:100vh;display:grid;grid-template-columns:224px minmax(0,1fr)}
+button,input,select,textarea{font:inherit;color:inherit}img,video{display:block;max-width:100%}
+:focus-visible{outline:3px solid var(--acc);outline-offset:2px}
+h1,h2,h3{font-family:var(--h);font-weight:600;line-height:1.35;margin:0}h1{font-size:30px}h2{font-size:19px;margin:38px 0 14px}h3{font-size:16px}
+.sub{color:var(--mute);margin:4px 0 22px;max-width:70ch}
+svg.i{width:20px;height:20px;flex:none;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+aside{background:var(--card);border-inline-end:1px solid var(--line);padding:22px 12px;position:sticky;top:0;height:100vh;display:flex;flex-direction:column}
+.logo{display:flex;align-items:center;gap:10px;font:700 18px var(--h);margin:0 10px 24px;overflow:hidden}.logo svg{width:32px;height:32px;flex:none}
+nav button{all:unset;box-sizing:border-box;cursor:pointer;display:flex;align-items:center;gap:12px;width:100%;min-height:44px;padding:0 12px;border-radius:10px;color:var(--mute);font-weight:500}
+nav button:hover{background:var(--soft);color:var(--text)}nav button.on{background:var(--field);color:#fff}nav button:focus-visible{outline:3px solid var(--acc)}
+.mode{margin-top:auto;font-size:13px;color:var(--mute);padding:12px;line-height:1.6;overflow-wrap:anywhere}
+main{padding:32px clamp(16px,3vw,44px) 110px;max-width:1320px;width:100%}
+.grid{display:grid;gap:16px}.g3{grid-template-columns:repeat(3,minmax(0,1fr))}.g2{grid-template-columns:repeat(2,minmax(0,1fr))}
+.card{background:var(--card);border:1px solid var(--line);border-radius:var(--r);padding:18px}
+.row{display:flex;gap:10px;align-items:center;flex-wrap:wrap}.sp{justify-content:space-between}
+input[type=text],input[type=number],input[type=password],select,textarea{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:0 13px;min-height:46px;font-size:16px}
+textarea{padding:12px 13px}select{padding-inline-end:8px}
+.btn{all:unset;box-sizing:border-box;cursor:pointer;display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:46px;padding:0 18px;border-radius:10px;background:var(--acc);color:var(--on);font-weight:600;white-space:nowrap;transition:filter .15s}
+.btn:hover{filter:brightness(1.12)}.btn:focus-visible{outline:3px solid var(--acc);outline-offset:2px}
+.btn.ghost{background:transparent;color:var(--text);box-shadow:inset 0 0 0 1px var(--line)}.btn.ghost:hover{background:var(--soft);filter:none}
+.btn.sm{min-height:38px;padding:0 13px;font-size:14px}
+.chip{display:inline-flex;align-items:center;gap:6px;padding:2px 9px;border-radius:6px;font-size:13px;font-weight:500;background:var(--soft);color:var(--mute)}.chip.st{color:var(--text)}
+.start{background:var(--field);color:#fff;border-radius:22px;padding:clamp(22px,3.4vw,40px);display:grid;grid-template-columns:minmax(0,1fr) auto;gap:32px;align-items:center;overflow:hidden}
+.start h1{font-size:clamp(26px,3vw,38px)}.start p{margin:8px 0 22px;color:#dfe1ff;max-width:52ch}
+.start input{background:#fff;color:#101116;border:0;min-height:52px}.start .btn{background:var(--lime);color:#101116;min-height:52px}.start .btn:focus-visible{outline-color:#fff}
+.fan{display:flex;gap:10px;margin-block:-60px}.fan img{width:112px;aspect-ratio:9/16;object-fit:cover;border-radius:12px}.fan img:nth-child(2){margin-top:34px}.fan img:nth-child(3){margin-top:-14px}
+.kpis{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));margin-top:24px}.kpis div{padding:4px 20px;border-inline-start:1px solid var(--line)}.kpis div:first-child{border:0;padding-inline-start:0}
+.kpis b{display:block;font:600 32px/1.3 var(--h)}.kpis span{color:var(--mute);font-size:14px}
+.pick{display:grid;grid-template-columns:repeat(auto-fill,minmax(78px,1fr));gap:10px}
+.pick button{all:unset;box-sizing:border-box;cursor:pointer;border-radius:12px;padding:5px;text-align:center;font-size:13px;font-weight:500;box-shadow:inset 0 0 0 1px transparent}
+.pick button:hover{background:var(--soft)}.pick button.on{background:var(--field);color:#fff}.pick button:focus-visible{outline:3px solid var(--acc)}
+.pick .th{margin-bottom:6px}
+.th{position:relative;aspect-ratio:9/16;border-radius:9px;overflow:hidden;background:#16171d;color:#fff}.th img,.th video{width:100%;height:100%;object-fit:cover}
+.th .ph{position:absolute;inset:0;display:grid;place-content:center;gap:8px;justify-items:center;text-align:center;padding:10px;font-size:12px;line-height:1.5;background:#4b2a9c}
+.sg{display:grid;grid-template-columns:repeat(auto-fill,minmax(190px,1fr));gap:26px 18px}
+.sc .th{border-radius:14px}.sc .open{all:unset;cursor:pointer;display:block;width:100%}.sc .open:focus-visible{outline:3px solid var(--acc);outline-offset:3px;border-radius:14px}
+.sc h3{margin:12px 0 2px;font-size:17px}.sc p{margin:0 0 10px;color:var(--mute);font-size:14.5px;line-height:1.55}
+.sc .pl{position:absolute;inset-block-end:10px;inset-inline-start:10px;display:flex;gap:6px;align-items:center;background:#101116d9;color:#fff;border-radius:8px;padding:4px 10px;font-size:13px}
+.board{display:grid;grid-template-columns:repeat(5,minmax(248px,1fr));gap:12px;overflow-x:auto;padding-bottom:8px;scroll-snap-type:x proximity}
+.col{scroll-snap-align:start;background:var(--soft);border-radius:var(--r);padding:10px;min-height:220px;max-height:74vh;overflow-y:auto}
+.col h3{margin:4px 6px 12px;display:flex;justify-content:space-between;font-size:15px}.col h3 span{color:var(--mute)}
+.idea{background:var(--card);border-radius:12px;padding:11px;margin-bottom:9px;display:grid;grid-template-columns:58px minmax(0,1fr);gap:11px}
+.idea .t{font-weight:600;line-height:1.5}.idea .h{color:var(--mute);font-size:13.5px;line-height:1.55;margin:4px 0 9px}.idea .act{display:flex;gap:6px;margin-top:10px}
+.idea .btn.sm{min-height:36px;padding:0 11px}.score{font:600 14px var(--h);color:var(--acc)}
+.proj{padding:0;overflow:hidden;display:grid;grid-template-columns:150px minmax(0,1fr)}.proj .th{border-radius:0;height:100%;aspect-ratio:auto;min-height:266px}.proj .bd{padding:16px}.proj .row .btn{flex:1 1 auto}
+.lk{display:grid;grid-template-columns:repeat(auto-fill,minmax(128px,1fr));gap:18px 12px;margin:12px 0 20px}.lk button{all:unset;box-sizing:border-box;cursor:pointer;display:flex;flex-direction:column}.lk button:focus-visible{outline:3px solid var(--acc);outline-offset:3px;border-radius:12px}.lp{aspect-ratio:9/16;border-radius:12px;margin-bottom:8px;background:url(media/strips.jpg);background-size:400% auto}.lk button:hover .lp{box-shadow:0 0 0 3px var(--acc)}.lk small{color:var(--mute);font-size:13.5px;line-height:1.5}.lk em{font-style:normal;font-size:13px;color:var(--acc)}
+.strip{width:100%;border-radius:10px;margin:0;aspect-ratio:720/320;background-size:100% auto}
+.up{all:unset;box-sizing:border-box;cursor:pointer;display:flex;align-items:center;gap:14px;width:100%;min-height:92px;padding:12px;border:1.5px dashed var(--line);border-radius:14px;color:var(--mute)}.up:hover{border-color:var(--acc);color:var(--text)}.up:focus-within{outline:3px solid var(--acc)}
+.up input{position:absolute;opacity:0;width:1px;height:1px}.up .pv{width:92px;height:68px;border-radius:10px;flex:none;display:grid;place-items:center;overflow:hidden;background:repeating-conic-gradient(light-dark(#e4e4de,#30333e) 0 25%,light-dark(#fff,#23262f) 0 50%) 0 0/16px 16px}.up .pv img{max-width:88%;max-height:88%;object-fit:contain}.up b{color:var(--text);display:block;font-weight:600}
+.adbox{display:grid;grid-template-columns:minmax(0,1fr) 190px;gap:26px;align-items:start}.adbox .th{border-radius:14px}
+.packs{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px}.packs button{all:unset;box-sizing:border-box;cursor:pointer;background:var(--card);border:1px solid var(--line);border-radius:var(--r);padding:18px;display:flex;flex-direction:column;gap:4px}.packs button:hover{border-color:var(--acc)}.packs button:focus-visible{outline:3px solid var(--acc)}.packs b{font:600 17px/1.5 var(--h)}.packs span{color:var(--mute);font-size:14px;line-height:1.55}.packs i{font:600 15px var(--h);color:var(--acc);margin-top:10px}
+.plist{max-height:min(62vh,560px);overflow:auto;margin-top:14px;border-top:1px solid var(--line)}.plist>div{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:12px;align-items:center;padding:12px 2px;border-bottom:1px solid var(--line)}.plist b{display:block;line-height:1.5}.plist small{color:var(--mute);font-size:13.5px}
+#view .card.wide{display:block;width:min(760px,100%)}
+.pg{display:grid;gap:22px}.pg .hd{display:flex;gap:12px;align-items:center;flex-wrap:wrap}.pg .hd h2{margin:0}.nums{display:grid;grid-template-columns:repeat(4,minmax(0,1fr))}.nums div{padding:2px 18px;border-inline-start:1px solid var(--line)}.nums div:first-child{border:0;padding-inline-start:0}.nums b{display:block;font:600 27px/1.35 var(--h)}.nums span{color:var(--mute);font-size:14px}
+.tips{margin:0;padding:0;list-style:none;display:grid;gap:8px}.tips li{background:var(--soft);border-radius:10px;padding:11px 14px;line-height:1.65}
+.cut h3{margin-bottom:6px}.cut .b{display:grid;grid-template-columns:118px minmax(0,1fr) 84px;gap:10px;align-items:center;margin:9px 0;font-size:14.5px}.cut .b i{height:14px;border-radius:4px;background:var(--acc);display:block;min-width:3px}.cut .b.few{opacity:.5}.cut .b span:last-child{text-align:end;font-variant-numeric:tabular-nums}
+label.f{display:flex;flex-direction:column;gap:6px;font-size:14px;color:var(--mute)}label.f>*{color:var(--text)}
+.phone{width:min(290px,100%);aspect-ratio:9/17;border-radius:32px;border:8px solid #101116;margin:auto;position:relative;overflow:hidden}
+.phone .cap{position:absolute;inset:auto 14px 27%;text-align:center;font-weight:700;font-size:19px;line-height:1.7}.phone .cap mark{padding:0 6px;border-radius:5px}
+.phone .wm{position:absolute;top:16px;left:16px;font-size:12px;font-weight:600}.phone .big{position:absolute;top:27%;inset-inline:0;text-align:center;font:700 44px var(--h)}
+.scroll{overflow-x:auto}table{width:100%;border-collapse:collapse}th,td{padding:10px 8px;border-bottom:1px solid var(--line);text-align:start}th{color:var(--mute);font-weight:500;font-size:14px}tr:last-child td{border:0}
+td input[type=text]{min-width:92px;width:100%;min-height:40px;padding:0 9px}
+.bars .b{display:grid;grid-template-columns:110px 1fr 62px;gap:10px;align-items:center;margin:11px 0}.bars .b i{height:14px;border-radius:4px;background:var(--acc);display:block}
+.jobs{position:fixed;inset-block-end:20px;inset-inline-end:20px;width:min(420px,calc(100vw - 40px));max-height:46vh;overflow:auto;background:var(--card);border:1px solid var(--line);border-radius:var(--r);padding:12px;display:none;box-shadow:0 16px 40px #0003;z-index:20}
+.jobs pre{white-space:pre-wrap;font-size:12px;max-height:180px;overflow:auto;direction:ltr;text-align:left;background:var(--soft);padding:8px;border-radius:8px}
+.toast{position:fixed;inset-block-end:28px;left:50%;transform:translateX(-50%);background:var(--text);color:var(--bg);padding:10px 18px;border-radius:10px;font-weight:600;opacity:0;transition:.2s;z-index:60;pointer-events:none}.toast.on{opacity:1}
+.modal{position:fixed;inset:0;background:#0b0c10cc;display:none;align-items:center;justify-content:center;z-index:40;padding:16px;overflow:auto}.modal .card{width:min(620px,100%)}.modal textarea{width:100%;min-height:150px}
+#view .card{width:min(880px,100%);display:grid;grid-template-columns:270px minmax(0,1fr);gap:26px;margin:auto}#view .th{border-radius:14px}
+.empty{color:var(--mute);text-align:center;padding:30px;border:1px dashed var(--line);border-radius:var(--r)}.col .empty{padding:18px;font-size:14px}
+.cal{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:6px}.cal .d{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:8px;min-height:92px;font-size:13px;overflow-wrap:anywhere}.cal .d.has{border-color:var(--acc)}
+.cal .hd{text-align:center;color:var(--mute);font-size:13px}.cal .d b{color:var(--mute);font-weight:500;display:block}.cal .d span{display:block;line-height:1.5;font-weight:500}
+@media(max-width:1100px){.g3{grid-template-columns:repeat(2,minmax(0,1fr))}.fan img:nth-child(3){display:none}}
+@media(max-width:860px){body{grid-template-columns:minmax(0,1fr)}aside{position:fixed;inset:auto 0 0;height:auto;padding:6px 6px calc(6px + env(safe-area-inset-bottom));z-index:10;border:0;border-top:1px solid var(--line)}
+.toast{inset-block-end:96px}.logo,.mode{display:none}nav{display:flex;overflow-x:auto;scrollbar-width:none}nav button{flex:1 0 66px;flex-direction:column;justify-content:center;gap:2px;font-size:13px;padding:6px 4px;min-height:54px}main{padding-top:18px}
+.g2,.g3,.adbox{grid-template-columns:minmax(0,1fr)}.adbox .th{display:none}.packs{grid-template-columns:1fr 1fr}.nums{grid-template-columns:1fr 1fr;gap:14px 0}.nums div:nth-child(3){border:0;padding-inline-start:0}.start{grid-template-columns:minmax(0,1fr)}.fan{display:none}.kpis{grid-template-columns:1fr 1fr;gap:16px 0}.kpis div:nth-child(3){border:0;padding-inline-start:0}
+.board{grid-template-columns:repeat(5,82vw)}.sg{grid-template-columns:repeat(2,minmax(0,1fr));gap:22px 12px}#view .card{grid-template-columns:minmax(0,1fr)}#view .th{width:min(230px,70%);margin:auto}.proj{grid-template-columns:118px minmax(0,1fr)}
+.cal{grid-template-columns:minmax(0,1fr)}.cal .hd,.cal .d:not(.has){display:none}.cal .d{min-height:0}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}}
+</style>
+</head>
+<body>
+<aside>
+  <div class="logo"><svg viewBox="0 0 32 32"><rect width="32" height="32" rx="8" fill="#2a35e0"/><path d="M12 9.5v13l10.5-6.5z" fill="#dff250"/></svg><span id="chan">Viral Lab</span></div>
+  <nav id="nav"></nav>
+  <div class="mode" id="modebox"></div>
+</aside>
+<main id="main"></main>
+<div class="jobs" id="jobs"></div>
+<div class="toast" id="toast"></div>
+<div class="modal" id="modal"><div class="card"><h2 id="mt" style="margin-top:0"></h2><p class="sub" id="ms"></p><textarea id="mx" readonly></textarea>
+<div class="row" style="margin-top:12px"><button class="btn" id="mcopy">نسخ</button><button class="btn ghost" onclick="closeModal()">إغلاق</button></div></div></div>
+<div class="modal" id="view"><div class="card" id="vbox"></div></div>
+<script>
+const SNAP = /*__STATE__*/null;
+let S = SNAP || null, TAB = 'home', BANK = 0;
+const LIVE = !SNAP;
+const ic = {
+ play:'<path d="M8 5.5v13l11-6.5z"/>', radar:'<circle cx="12" cy="12" r="8.5"/><circle cx="12" cy="12" r="3.5"/><path d="M12 12l6-6"/>', chat:'<path d="M4 5h16v11H10l-5 4v-4H4z"/>',
+ home:'<path d="M3 11 12 4l9 7v9a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1z"/>',
+ ideas:'<path d="M9 18h6M10 21h4M12 3a6 6 0 0 0-4 10.5c.8.8 1 1.6 1 2.5h6c0-.9.2-1.7 1-2.5A6 6 0 0 0 12 3z"/>',
+ projects:'<rect x="3" y="4" width="18" height="16" rx="3"/><path d="M10 9l5 3-5 3z"/>',
+ styles:'<circle cx="8" cy="8" r="4"/><circle cx="16" cy="9" r="3"/><circle cx="11" cy="16" r="4"/>',
+ brand:'<path d="M4 20l4-1 11-11-3-3L5 16z"/><path d="M14 6l3 3"/>',
+ stats:'<path d="M4 20V10M10 20V4M16 20v-7M22 20H2"/>',
+ clients:'<circle cx="9" cy="8" r="3.5"/><path d="M2.5 20c.8-3.6 3.4-5.5 6.5-5.5s5.7 1.9 6.5 5.5"/><path d="M16 4.5a3.5 3.5 0 0 1 0 7M18 14.6c1.8.7 3 2.6 3.5 5.4"/>',
+ settings:'<circle cx="12" cy="12" r="3"/><path d="M19 12a7 7 0 0 0-.1-1l2-1.6-2-3.4-2.4 1a7 7 0 0 0-1.7-1L14.5 3h-4l-.4 2.6a7 7 0 0 0-1.7 1l-2.4-1-2 3.4 2 1.6a7 7 0 0 0 0 2l-2 1.6 2 3.4 2.4-1a7 7 0 0 0 1.7 1l.4 2.6h4l.4-2.6a7 7 0 0 0 1.7-1l2.4 1 2-3.4-2-1.6c.1-.3.1-.7.1-1z"/>'};
+const TABS = [['home','الرئيسية'],['ideas','الأفكار'],['projects','المشاريع'],['clients','العملاء'],['styles','الستايلات'],['brand','البراند'],['stats','صفحاتي'],['settings','الإعدادات']];
+const COLS = [['idea','فكرة'],['script','سكربت'],['production','إنتاج'],['ready','جاهز'],['published','منشور']];
+const STYLE_AR = {pixel:'بكسل',['pixel-science']:'علوم بالبكسل',['3d']:'ثري دي',motion:'موشن',paper:'ورق مقصوص',maps:'خرائط',ornament:'زخرفة وخط',whiteboard:'سبورة',kinetic:'تايبوغرافي',infographic:'إنفوجرافيك',comics:'كوميكس',product:'إعلان منتج',chat:'محادثة',news:'خبر عاجل',kids:'قصة أطفال',edit:'مونتاج تسجيلك',race:'سباق أعمدة',gilded:'مخطوطة مذهّبة',living:'المخطوطة الحية',fresco:'الجدارية الحية',stitch:'غُرزة',ai:'ذكاء اصطناعي'};
+// [example title, look, best for] — every clip in media/ is a real render from the lab
+const EX = {stitch:['ثوب ستّك كان بطاقة هوية','الفيديو كله بينطرّز على قماش: إبرة وخيط بيرسموا، والخيط بينسحب وبيفكّ المشهد للي بعده','تراث، هوية، حكايات عيلة، منتجات يدوية، أي فكرة بدها بصمة'],edit:['فويس واحد، كل ثانية شكل','كلامك بيطلع كلمة كلمة مع صوتك، بألوانك إنت، وبـ18 شكل مونتاج بتختار منهم','أي فيديو وإنت بتحكي، أو فويس بس'],['pixel-science']:['كيف بتنفجر حبّة الفشار','بكسل آرت: مقطع من جوا، جزيئات، حركة بطيئة وعدّاد حي، مع صوت','كيف بيشتغل أو بينكسر أو بيطير أي شي: أكل، رياضة، أدوات، فيزياء'],fresco:['هود وعاد','جدارية بأصباغ ترابية على جص أبيض وفي ضوء النهار، والكلام بيضوي مع صوت الراوي، والذهب للنبي وحده','قصص الأنبياء، الأمم القديمة، الموسم التاني من «من البداية»'],living:['سفينة نوح','عوالم ورق مقصوص بحواف ذهب وإطار مزخرف، صامتة وبلا أي نص، والنبي نور فقط','قصص الأنبياء، قصص القرآن، بداية الخلق'],gilded:['البترا: مدينة انحفرت بالجبل','مشاهد من ورق مقصوص وحواف ذهب، بضو وزخرفة وكاميرا بتمشي','روايات مهيبة، تاريخ، فلك، قصص تأمّل'],product:['كرسي مخمل بـ 149','صورة وحدة بتصير إعلان: اسم، مميزات، سعر، وزر طلب','متاجر، مطاعم، عروض، أي شي إله صورة وسعر'],chat:['ظهرك والكرسي','محادثة بتنكتب قدامك، بفقاعات ومؤشر كتابة','قصص مضحكة، أسئلة الزباين، حوارات'],news:['هبوط الإنسان على القمر','نشرة عاجلة بعنوان وشريط أخبار وبطاقات أرقام','التاريخ كخبر عاجل، افتتاح، إطلاق منتج'],kids:['النجمة يلي خافت من العتمة','عالم مرسوم بطبقات وشخصيات إلها ملامح','قصص قبل النوم، قيم، حيوانات'],race:['أكبر الدول العربية سكاناً','أعمدة بتسابق بعض عبر السنين','ترتيب دول، رياضة، شركات، أسعار'],comics:['الدرج ضد الأصنصير','شخصيات كرتونية، فقاعات كلام، ونتيجة جولات','مقارنات X ضد Y، خرافة ولا حقيقة، علم الأكل'],ornament:['كلمات إنجليزية أصلها عربي','نقوش إسلامية بتنبني وخط مذهّب بينكتب لحاله','تاريخ إسلامي، علماء، رمضان، اللغة العربية'],kinetic:['إنت مش كسلان','الكلمات هي الفيديو، والكاميرا بتطير بين الجمل','علم نفس، اقتباسات، نصائح سريعة'],infographic:['يومك ليس 24 ساعة','بيانات بتتحرك: أشخاص، أعمدة، ودوائر','إحصائيات، ترتيبات، فلوس وسكان'],whiteboard:['ليش السما زرقا؟','قلم بيرسم ويكتب، والكاميرا بتتنقل على السبورة','شرح ليش وكيف، دروس، مفاهيم مالية'],motion:['كم مرة ترمش في اليوم؟','عدّادات كبيرة وأيقونات متحركة','حقائق وأرقام، قوائم، صحة'],maps:['كيف انتشرت كل خلافة؟','خريطة حقيقية، مسارات، وسنوات','رحلات، إمبراطوريات، طرق تجارة'],paper:['قصة الورق','طبقات ورق مقصوص بحركة ستوب موشن','قصص، أصل الأشياء، محتوى للصغار'],pixel:['شو بيصير جواتك لما ينكسر عظمك؟','عالم مجهري بآلاف الجزيئات، 60 فريم','شو بيصير بجسمك، خلايا، ميكروبات'],['3d']:['شو بيصير جوا القفل؟','مجسمات بإضاءة وخامات حقيقية','آلات، اختراعات، فضاء، كيف بيشتغل'],ai:['لو صحيت ببغداد سنة 800','لقطات مولّدة بأي أداة، والمختبر بيجمعها بكابشن وصوت','POV تاريخي، أشياء بتحكي، شو لو']};
+const svg = k => `<svg class="i" viewBox="0 0 24 24">${ic[k]}</svg>`;
+const thumb = (k, vid) => `<div class="th">${k==='ai'||!EX[k]?`<div class="ph">${svg('play')}<span>${k==='ai'?'ما في مثال مولّد لسا':''}</span></div>`:vid?`<video muted loop playsinline preload="none" poster="media/${k}.jpg" data-src="media/${k}.mp4"></video>`:`<img src="media/${k}.jpg" alt="${STYLE_AR[k]}" loading="lazy">`}</div>`;
+const $ = s => document.querySelector(s), esc = s => String(s ?? '').replace(/[&<>"]/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+function store(k, v){ try{ if(v===undefined) return JSON.parse(localStorage.getItem('vl_'+k)); localStorage.setItem('vl_'+k, JSON.stringify(v)); }catch(e){ return null } }
+// Inside Claude the page keeps its data in the artifact's own database, so Claude can read the same brand, logo and numbers.
+let DB=null, AS=null; const Q={};
+async function cloud(){ if(LIVE||!window.claude||!claude.use) return; const c=await Promise.all([claude.use('db'),claude.use('assets')].map(p=>p.catch(()=>null))); DB=c[0]; AS=c[1]; if(!DB){ if(TAB==='brand') render(); return }
+  const get=async p=>{ try{ const x=await DB.doc(p).get(); return x.exists?JSON.parse(JSON.stringify(x.data())):null }catch(e){ return null } };
+  const [b,st,ins,bd,pg]=await Promise.all(['panel/brand','panel/settings','panel/insights','panel/board','panel/pages'].map(get));
+  if(b) S.brand={...S.brand,...b}; if(st) S.settings={...S.settings,...st}; if(ins) S.insights=ins.rows||[]; if(bd) applyBoard(bd); if(pg) S.pages=pg.list||[];
+  await Promise.all((S.pages||[]).map(async p=>{ const d=await get('pagedata/'+p.id); if(d){ p.data=d.data||null; p.history=d.history||[] } })); if(!document.activeElement||!/INPUT|TEXTAREA|SELECT/.test(document.activeElement.tagName)){ applyBrand(); render() } }
+function put(path,data){ if(LIVE) return Promise.resolve(); data=JSON.parse(JSON.stringify(data)); store(path.replace('/','_'),data); if(!DB) return Promise.resolve(); return Q[path]=(Q[path]||Promise.resolve()).then(()=>DB.doc(path).set(data)).catch(()=>toast('انحفظ على هالجهاز بس')) }
+const BD={packs:[],st:{}};
+function applyBoard(d){ BD.packs=d.packs||[]; BD.st=d.st||{}; BD.packs.forEach(k=>{ if(S.pack_banks&&S.pack_banks[k]&&!S.banks.some(b=>b.key==='biz-'+k)) S.banks.push(fresh(S.pack_banks[k])) }); S.banks.forEach(b=>(b.ideas||[]).forEach(i=>{ const v=(BD.st[b.key]||{})[i.id]; if(v) i.status=v })) }
+function fresh(b){ b=JSON.parse(JSON.stringify(b)); const c=b.calendar||[]; if(c.length){ const d0=new Date(c[0].date+'T12:00:00'), t=new Date(); t.setDate(t.getDate()+1); t.setHours(12,0,0,0); const k=Math.round((t-d0)/864e5); if(k>0) c.forEach(e=>{ const x=new Date(e.date+'T12:00:00'); x.setDate(x.getDate()+k); e.date=x.toLocaleDateString('en-CA') }) } return b }
+function saveBoard(key,id,st){ (BD.st[key]=BD.st[key]||{})[id]=st; put('panel/board',BD) }
+// ---- files: images become PNG, optionally with their flat white background removed
+function readImg(file){ return new Promise((ok,no)=>{ const u=URL.createObjectURL(file), i=new Image(); i.onload=()=>{ URL.revokeObjectURL(u); ok(i) }; i.onerror=()=>no(new Error('ما قدرت أقرأ الصورة')); i.src=u }) }
+async function toPng(file,max,clean){ const i=await readImg(file), W0=i.naturalWidth||800, H0=i.naturalHeight||800, k=Math.min(1,max/Math.max(W0,H0)), w=Math.max(1,Math.round(W0*k)), h=Math.max(1,Math.round(H0*k)), c=document.createElement('canvas'); c.width=w; c.height=h; const x=c.getContext('2d',{willReadFrequently:true}); x.drawImage(i,0,0,w,h);
+  if(clean){ const D=x.getImageData(0,0,w,h), d=D.data, seen=new Uint8Array(w*h), st=[]; const white=p=>d[p*4+3]>0&&Math.min(d[p*4],d[p*4+1],d[p*4+2])>228; const add=p=>{ if(!seen[p]&&white(p)){ seen[p]=1; st.push(p) } }; for(let a=0;a<w;a++){ add(a); add((h-1)*w+a) } for(let b=0;b<h;b++){ add(b*w); add(b*w+w-1) }
+    while(st.length){ const p=st.pop(), a=p%w; if(a) add(p-1); if(a<w-1) add(p+1); if(p>=w) add(p-w); if(p<w*(h-1)) add(p+w) }
+    for(let p=0;p<w*h;p++) if(seen[p]) d[p*4+3]=0; else { const a=p%w, e=(a&&seen[p-1])||(a<w-1&&seen[p+1])||(p>=w&&seen[p-w])||(p<w*(h-1)&&seen[p+w]); if(e){ const m=Math.min(d[p*4],d[p*4+1],d[p*4+2]); d[p*4+3]=Math.min(255,Math.round((255-m)*2.2)) } } x.putImageData(D,0,0) }
+  return new Promise(ok=>c.toBlob(ok,'image/png')) }
+const b64=bl=>new Promise((ok,no)=>{ const f=new FileReader(); f.onload=()=>ok(f.result.split(',')[1]); f.onerror=no; f.readAsDataURL(bl) });
+function logoSrc(){ const b=S.brand||{}; return LOGO||(b.logo_id?'/_blob/'+b.logo_id:b.logo&&LIVE?'files/'+b.logo+'?'+LV:b.logo_data||'') } let LOGO='', LV=1, LFILE=null;
+async function pickLogo(inp){ const f=inp.files[0]; if(!f) return; LFILE=f; await setLogo() }
+async function setLogo(){ if(!LFILE) return; try{ const cl=$('#lclean')&&$('#lclean').checked, bl=await toPng(LFILE,1000,cl); LOGO=URL.createObjectURL(bl); showLogo();
+   if(LIVE){ const r=await api('/api/upload',{kind:'logo',name:'logo.png',data:await b64(bl)}); S.brand.logo=r.path; LV++; await api('/api/brand',S.brand); toast('انحفظ اللوغو ✓') }
+   else if(AS){ const a=await AS.upload(bl); S.brand.logo_id=a.id; delete S.brand.logo_data; await put('panel/brand',S.brand); toast('انحفظ اللوغو ✓') }
+   else { const sm=await toPng(LFILE,360,cl); S.brand.logo_data='data:image/png;base64,'+await b64(sm); store('panel_brand',S.brand); toast('انحفظ على هالجهاز') } }catch(e){ toast(e.message||'ما زبط رفع اللوغو') } }
+function showLogo(){ const s=logoSrc(), p=$('#lpv'); if(p) p.innerHTML=s?`<img src="${esc(s)}" alt="اللوغو">`:svg('brand'); const a=$('aside .logo svg, aside .logo img'); if(a&&s){ const i=document.createElement('img'); i.src=s; i.alt=''; i.style.cssText='width:32px;height:32px;object-fit:contain;flex:none'; a.replaceWith(i) } if($('#phone')) bp() }
+async function dropLogo(){ LOGO=''; LFILE=null; ['logo','logo_id','logo_data'].forEach(k=>delete S.brand[k]); if(LIVE) await api('/api/brand',{...S.brand,logo:''}); else put('panel/brand',S.brand); render(); toast('انشال اللوغو') }
+function toast(t){ const e=$('#toast'); e.textContent=t; e.classList.add('on'); setTimeout(()=>e.classList.remove('on'),1800) }
+function modal(title, sub, text){ $('#mt').textContent=title; $('#ms').textContent=sub; $('#mx').value=text; $('#modal').style.display='flex'; setTimeout(()=>{ $('#mx').focus(); $('#mx').select() },50) }
+function closeModal(){ $('#modal').style.display='none' }
+$('#mcopy').onclick = async ()=>{ const t=$('#mx').value; try{ await navigator.clipboard.writeText(t); toast('انتسخ ✓') }catch(e){ $('#mx').select(); document.execCommand && document.execCommand('copy'); toast('انتسخ ✓') } };
+async function api(path, body){
+  const r = await fetch(path, body ? {method:'POST', headers:{'Content-Type':'application/json'}, body:JSON.stringify(body)} : {});
+  if(!r.ok) throw new Error((await r.json()).error || r.status); return r.json();
+}
+const STRIPS=['3d', 'comics', 'infographic', 'kinetic', 'maps', 'motion', 'ornament', 'paper', 'pixel', 'whiteboard', 'product', 'chat', 'news', 'kids', 'race', 'gilded', 'living', 'fresco', 'pixel-science', 'edit', 'stitch'];
+const ORDER=['stitch','edit','product','gilded','living','fresco','comics','chat','ornament','news','kinetic','kids','race','whiteboard','paper','infographic','maps','motion','pixel','pixel-science','3d','ai'];
+async function load(){ if(LIVE){ S = await api('/api/state') } else { const b=store('panel_brand'); if(b) S.brand={...S.brand,...b}; const st=store('panel_settings'); if(st) S.settings=st; const ins=store('panel_insights'); if(ins) S.insights=ins.rows||[]; const bd=store('panel_board'); if(bd) applyBoard(bd); const pg=store('panel_pages'); if(pg){ S.pages=pg.list||[]; S.pages.forEach(p=>{ const d=store('pagedata_'+p.id); if(d){ p.data=d.data; p.history=d.history } }) } } S.styles=(S.styles||[]).sort((a,b)=>ORDER.indexOf(a.key)-ORDER.indexOf(b.key)); applyBrand(); render() ; if(!LIVE&&!load.c){ load.c=1; cloud() } }
+function applyBrand(){ $('#chan').textContent = (S.brand||{}).channel || 'Viral Lab'; showLogo() }   // the interface keeps its own colours; brand colours show in the preview and the videos
+// one function for every action: runs live, or produces a ready prompt in snapshot mode
+async function act(action, args, prompt){
+  if(LIVE){ try{ const j = await api('/api/run', {action, args}); toast('بدأ التنفيذ…'); watch(j.job, action) }catch(e){ toast('خطأ: '+e.message) } }
+  else modal('انسخ الطلب وابعته لـ Claude', 'هاي نسخة عرض من اللوحة. Claude بينفّذ الطلب بالمحادثة.', prompt);
+}
+function watch(id, action){
+  const box=$('#jobs'); box.style.display='block';
+  const el=document.createElement('div'); el.className='card'; el.style.marginBottom='10px'; el.innerHTML=`<div class="row" style="justify-content:space-between"><b>${esc(action)}</b><span class="chip st" id="js_${id}">شغّال…</span></div><pre id="jl_${id}"></pre>`; box.prepend(el);
+  const t = setInterval(async ()=>{ try{ const j = await api('/api/jobs/'+id); $('#jl_'+id).textContent=j.log.slice(-3000); $('#jl_'+id).scrollTop=1e9; $('#js_'+id).textContent=j.status==='running'?'شغّال…':j.status==='done'?'تم ✓':j.status; if(j.status!=='running'){ clearInterval(t); load() } }catch(e){ clearInterval(t) } }, 1200);
+}
+function nav(){ $('#nav').innerHTML = TABS.map(([k,l])=>`<button class="${TAB===k?'on':''}" onclick="go('${k}')">${svg(k)}${l}</button>`).join('');
+  $('#modebox').innerHTML = LIVE ? `وضع التشغيل<br><span dir="ltr">${esc(S.workspace||'')}</span>` : `نسخة عرض · ${esc((S.generated||'').slice(0,10))}<br>الأزرار بتجهّزلك طلب تبعته لـ Claude`; }
+function go(k){ TAB=k; render(); window.scrollTo(0,0) }
+function render(){ nav(); $('#main').innerHTML = ({home, ideas, projects, clients, styles, brand, stats, settings})[TAB](); after() }
+function chip(style){ return `<span class="chip">${STYLE_AR[style]||esc(style)}</span>` }
+// ------------------------------------------------------------------ home
+let PICK = null;
+function picker(){ const L=S.styles||[]; if(!PICK||!L.some(x=>x.key===PICK)) PICK=(L.find(x=>x.key===(S.settings||{}).default_style)||L[0]||{}).key;
+  return `<div class="pick" id="pick">${L.map(x=>`<button type="button" class="${x.key===PICK?'on':''}" aria-pressed="${x.key===PICK}" data-k="${x.key}" onclick="pickStyle('${x.key}')">${thumb(x.key)}${STYLE_AR[x.key]||x.key}</button>`).join('')}</div>` }
+function pickStyle(k){ PICK=k; document.querySelectorAll('#pick button').forEach(b=>{ const on=b.dataset.k===k; b.classList.toggle('on',on); b.setAttribute('aria-pressed',on) }) }
+function home(){
+  const all=S.banks.flatMap(b=>b.ideas||[]), prj=S.projects||[], ready=prj.filter(p=>['rendered','delivered'].includes(p.status)).length, today=new Date().toLocaleDateString('en-CA');
+  const next=S.banks.flatMap(b=>b.calendar||[]).filter(c=>c.date>=today).sort((a,b)=>a.date<b.date?-1:1)[0], Q=(S.queue||[]).filter(q=>q.status==='queued').sort((a,b)=>a.at<b.at?-1:1);
+  const fan=(S.styles||[]).map(x=>x.key).filter(k=>k!=='ai').slice(0,20), f=['product','gilded','kids','comics'].filter(k=>fan.includes(k)).slice(0,3);
+  return `<section class="start"><div><h1>شو النيش اليوم؟</h1><p>اكتب المجال، وبيطلعلك بنك أفكار بهوكات وأنسب ستايل لكل فكرة، مع تقويم 30 يوم.</p>
+   <div class="row"><input type="text" id="niche" aria-label="النيش" placeholder="تاريخ إسلامي، جسم الإنسان، كورة…" style="flex:1 1 220px"><input type="number" id="nn" value="30" min="5" max="60" style="width:84px" aria-label="عدد الأفكار"><button class="btn" onclick="runIdeas()">جيب الأفكار</button></div></div>
+   <div class="fan">${f.map(k=>`<img src="media/${k}.jpg" alt="">`).join('')}</div></section>
+  <div class="kpis"><div><b>${all.length}</b><span>فكرة بالبنوك</span></div><div><b>${ready} / ${prj.length}</b><span>مشاريع جاهزة</span></div><div><b>${all.filter(i=>i.status==='published').length}</b><span>منشور</span></div><div><b>${next?esc(next.date.slice(8)+'/'+next.date.slice(5,7)):'—'}</b><span>${next?esc(next.title):'ما في موعد جاي'}</span></div></div>
+  <div class="row" style="margin-top:22px"><button class="btn ghost" onclick="act('radar',['--n','5'],'شغّل رادار الترند: 5 أفكار جديدة لكل نيش عندي، مع بحث الترند الحالي لكل فكرة.')">${svg('radar')}5 أفكار من ترند اليوم</button>
+   <button class="btn ghost" onclick="modal('أفكار من التعليقات','الصق تعليقات جمهورك تحت الطلب، وابعته لـ Claude.','هاي تعليقات من آخر فيديوهاتي، طلّعلي منها أفكار فيديوهات (رد على تعليق):\\n\\n')">${svg('chat')}أفكار من التعليقات</button></div>
+  <h2>إعلان من صورة منتج</h2><div class="card adbox"><div class="grid" style="gap:14px"><label class="up"><input type="file" accept="image/*" onchange="pickPhoto(this)"><span class="pv" id="apv">${svg('projects')}</span><span><b>ارفع صورة المنتج</b>خلفية بيضا أو شفافة أفضل، وبتزبط أي صورة</span></label>
+   <div class="grid g2"><label class="f">اسم المنتج<input type="text" id="an" placeholder="كرسي مخمل"></label><label class="f">جملة البداية<input type="text" id="ah" placeholder="زاوية فاضية بالبيت؟"></label></div>
+   <label class="f">3 مميزات حقيقية، وحدة بكل سطر<textarea id="af" rows="3" placeholder="قماش مخمل ناعم"></textarea></label>
+   <div class="grid g3"><label class="f">السعر<input type="text" inputmode="decimal" id="ap"></label><label class="f">السعر قبل (اختياري)<input type="text" inputmode="decimal" id="ao"></label><label class="f">العملة<input type="text" id="ac" value="دينار"></label></div>
+   <div class="grid g2"><label class="f">نص الزر<input type="text" id="at" value="اطلبه اليوم"></label><label class="f">واتساب أو العنوان<input type="text" id="aw"></label></div><div class="row"><button class="btn" id="ago" onclick="makeAd()">اعمل الإعلان</button></div></div>${thumb('product',1)}</div>
+  <h2>باقات جاهزة لمهنتك</h2><div class="packs">${(S.packs||[]).map(p=>`<button onclick="viewPack('${p.key}')"><b>${esc(p.name)}</b><span>${esc(p.audience)}</span><i>${p.ideas.length} فيديو</i></button>`).join('')}</div>
+  <h2>من رابط لفيديو</h2><div class="card"><div class="row"><input type="text" id="lk" dir="ltr" inputmode="url" aria-label="رابط منتج أو مقال" placeholder="https://" style="flex:1 1 260px"><button class="btn" onclick="fromLink()">اعمل فيديو</button></div><p class="sub" style="margin:10px 0 0">رابط منتج بيصير إعلان بصورته وسعره. رابط مقال بيصير سكربت بكلام جديد مع ذكر المصدر.</p></div>
+  <h2>مشروع جديد</h2><div class="card">${picker()}<div class="row" style="margin-top:16px"><input type="text" id="pname" aria-label="اسم المشروع" placeholder="اسم المشروع بالإنجليزي، مثلاً coffee-vs-tea" style="flex:1 1 220px"><button class="btn" onclick="newProj()">أنشئ المشروع</button></div></div>
+  ${Q.length?`<h2>جدول النشر</h2><div class="card scroll"><table><tr><th>الموعد</th><th>المنصة</th><th>الفيديو</th></tr>${Q.slice(0,8).map(q=>`<tr><td>${esc(q.at.replace('T',' '))}</td><td>${esc(q.platform_name)}</td><td>${esc(q.project)}</td></tr>`).join('')}</table></div>`:''}
+  ${(S.jobs||[]).length?`<h2>آخر العمليات</h2><div class="card scroll"><table><tr><th>العملية</th><th>الوقت</th><th>الحالة</th></tr>${S.jobs.map(j=>`<tr><td>${esc(j.action)}</td><td>${esc(j.started)}</td><td>${esc(j.status)}</td></tr>`).join('')}</table></div>`:''}`;
+}
+function runIdeas(){ const n=$('#niche').value.trim(); if(!n) return toast('اكتب النيش'); act('ideas',[n,'--n',String($('#nn').value||30)], `بدي أفكار لنيش «${n}» — ${$('#nn').value||30} فكرة مع هوكات وستايل وتقويم، وحدّث التقييم من الترند الحالي.`) }
+function newProj(){ const n=$('#pname').value.trim().replace(/\s+/g,'-'), st=PICK; if(!n) return toast('اكتب اسم'); act('new',[n,'--style',st], `اعمل مشروع جديد اسمه ${n} بستايل ${STYLE_AR[st]||st} (${st}).`) }
+let PHOTO=null;
+async function pickPhoto(i){ const f=i.files[0]; if(!f) return; try{ PHOTO=await toPng(f,1600,false); $('#apv').innerHTML=`<img src="${URL.createObjectURL(PHOTO)}" alt="صورة المنتج">` }catch(e){ toast(e.message) } }
+async function makeAd(){ const v=id=>$('#'+id).value.trim(), n=v('an'); if(!PHOTO) return toast('ارفع صورة المنتج'); if(!n) return toast('اكتب اسم المنتج'); const btn=$('#ago'); btn.disabled=true;
+  const spec={product:n,hook:v('ah'),features:v('af').split('\n').map(x=>x.trim()).filter(Boolean).slice(0,3),price:v('ap'),old_price:v('ao'),currency:v('ac'),cta:v('at')||'اطلبه اليوم',contact:v('aw')}, id='ad-'+Date.now().toString(36);
+  try{ if(LIVE){ const u=await api('/api/upload',{kind:'photo',name:'p.png',data:await b64(PHOTO)}); await act('ad',[id,'--set',...Object.entries({...spec,features:spec.features.join(';'),image:u.path}).filter(([,x])=>x).map(([k,x])=>k+'='+x),'--render']) }
+   else { let im=''; if(AS&&DB){ const a=await AS.upload(PHOTO); im=a.id; await put('ads/'+id,{...spec,image_asset:im,status:'new'}) }
+     modal('انسخ الطلب وابعته لـ Claude', im?'الصورة والبيانات محفوظين باللوحة، وClaude بيقرأهم من هون.':'أرفق صورة المنتج مع الرسالة.', `اعملي إعلان منتج (ستايل product)${im?` من لوحة التحكم، الطلب ads/${id}`:''}:\n`+JSON.stringify(spec,null,1)) } }catch(e){ toast(e.message||'صار خطأ') } btn.disabled=false }
+function fromLink(){ const u=$('#lk').value.trim(); if(!/^https?:\/\/\S+\.\S+/.test(u)) return toast('الصق رابط كامل'); act('from-link',[u],`اعمل فيديو من هالرابط: ${u}\nإذا منتج: إعلان بصورته وسعره. إذا مقال: سكربت بكلام جديد مع المصدر، وتأكد من المعلومات قبل.`) }
+const KIND={P:'إعلان منتج',C:'محادثة',K:'كلمات متحركة',N:'نشرة'};
+function viewPack(k){ const p=S.packs.find(x=>x.key===k), on=S.banks.some(b=>b.key==='biz-'+k), C=x=>p.ideas.filter(i=>i.kind===x).length;
+  $('#vbox').classList.add('wide'); $('#vbox').innerHTML=`<div class="row sp"><h2 style="margin:0;font-size:24px">${esc(p.name)}</h2><button class="btn ghost sm" onclick="closeView()">إغلاق</button></div><p class="sub" style="margin:6px 0 14px">${C('P')} إعلان، ${C('C')} محادثات، ${C('K')} نصائح وقصص${C('N')?`، ${C('N')} نشرات`:''}. النصوص مكتوبة، وبتعبّي اسمك وأسعارك بس.</p>
+   <button class="btn" onclick="usePack('${k}')">${on?'افتحها على لوحة الأفكار':'حطها كلها على لوحة الأفكار'}</button><div class="plist">${p.ideas.map(i=>`<div><span><b>${esc(i.hook)}</b><small>${esc(i.title)} · ${KIND[i.kind]}${i.blanks?` · ناقص ${i.blanks}`:' · جاهز للرندر'}</small></span><button class="btn ghost sm" onclick="packMake('${k}',${i.n})">جهّزه</button></div>`).join('')}</div>`; $('#view').style.display='flex' }
+function usePack(k){ closeView(); const key='biz-'+k, at=()=>{ BANK=Math.max(0,S.banks.findIndex(b=>b.key===key)); go('ideas') }; if(S.banks.some(b=>b.key===key)) return at(); if(LIVE) return act('pack',['use',k],''); S.banks.push(fresh(S.pack_banks[k])); BD.packs.push(k); put('panel/board',BD); at(); toast(`انضافت ${S.pack_banks[k].ideas.length} فكرة`) }
+function packMake(k,n){ const p=S.packs.find(x=>x.key===k), i=p.ideas[n-1]; closeView(); act('pack',['make',k,String(n)],`جهّز الفيديو رقم ${n} من باقة ${p.name}: «${i.title}» (${i.hook}). ${i.blanks?'اسألني عن المعلومات الناقصة، وبعدين اعمله.':'اعمله كامل.'}`) }
+// ------------------------------------------------------------------ ideas board
+function ideas(){
+  if(!S.banks.length) return `<h1>الأفكار</h1><p class="sub">اختار نيش من الرئيسية وبيطلعلك بنك أفكار هون.</p><div class="empty">ما في بنوك أفكار لسا</div>`;
+  const b = S.banks[Math.min(BANK, S.banks.length-1)];
+  const cols = COLS.map(([k,l])=>{ const its=(b.ideas||[]).filter(i=>(i.status||'idea')===k); return `<div class="col"><h3><span>${l}</span><span>${its.length}</span></h3>${its.map(i=>card(b,i,k)).join('')||'<div class="empty" style="padding:14px;font-size:13px">فاضي</div>'}</div>` }).join('');
+  return `<h1>الأفكار</h1><p class="sub">${esc(b.niche)} · ${esc(b.audience||'')}</p>
+  <div class="row" style="margin-bottom:14px">${S.banks.map((x,i)=>`<button class="btn ${i===BANK?'':'ghost'} sm" onclick="BANK=${i};render()">${esc(x.niche)}</button>`).join('')}</div>
+  <div class="board">${cols}</div>
+  <h2>سلاسل مقترحة</h2><div class="grid g3">${(b.series||[]).map(s=>`<div class="card"><b>${esc(s.name)}</b><div class="row" style="margin-top:8px">${chip(s.style)}<span class="chip">كل ${esc(s.cadence)}</span></div></div>`).join('')}</div>
+  <h2>تقويم 30 يوم</h2>${calendar(b)}`;
+}
+function card(b,i,k){ const ci=COLS.findIndex(c=>c[0]===k);
+  return `<div class="idea">${thumb(i.style)}<div><div class="row sp" style="gap:6px"><span class="chip">${STYLE_AR[i.style]||esc(i.style)}</span><span class="score">${(i.score+(i.trend?0.35*i.trend:0)).toFixed(1)}</span></div>
+  <div class="t" style="margin-top:6px">${esc(i.title)}</div><div class="h">${esc(i.hook_line)}</div>${i.trend!=null?`<span class="chip">ترند ${esc(i.trend)}</span>`:''}
+  <div class="act">${k==='idea'?`<button class="btn sm" onclick="startIdea('${b.key}','${i.id}')">ابدأ</button>`:''}${ci>0?`<button class="btn ghost sm" aria-label="رجّع لـ ${COLS[ci-1][1]}" onclick="move('${b.key}','${i.id}',${ci-1})">→</button>`:''}${ci<COLS.length-1?`<button class="btn ghost sm" aria-label="انقل لـ ${COLS[ci+1][1]}" onclick="move('${b.key}','${i.id}',${ci+1})">←</button>`:''}</div></div></div>` }
+async function move(key,id,ci){ const st=COLS[ci][0]; const b=S.banks.find(x=>x.key===key); const it=b.ideas.find(x=>x.id===id); it.status=st;
+  if(LIVE){ try{ await api('/api/idea',{key,id,status:st}) }catch(e){ toast('خطأ') } } else saveBoard(key,id,st); render() }
+function startIdea(key,id){ const b=S.banks.find(x=>x.key===key), i=b.ideas.find(x=>x.id===id); const name=(key+'-'+id).toLowerCase();
+  if(i.pack){ render(); return packMake(i.pack,i.n) } i.status='script'; if(LIVE) api('/api/idea',{key,id,status:'script',project:name}).catch(()=>{}); else saveBoard(key,id,'script');
+  act('new',[name,'--style',i.style], `نفّذ الفكرة ${id} من بنك «${b.niche}»: «${i.title}» — الهوك: «${i.hook_line}» — بستايل ${STYLE_AR[i.style]||i.style}. اعمل البحث، 3 هوكات، السكربت، وبعدين الفيديو كامل.`); render() }
+function calendar(b){ const c=b.calendar||[]; if(!c.length) return '<div class="empty">ما في تقويم</div>';
+  const start=new Date(c[0].date+'T12:00:00'); start.setDate(start.getDate()-((start.getDay()+1)%7)); const days=[];
+  for(let d=0; d<35; d++){ const x=new Date(start); x.setDate(start.getDate()+d); const iso=x.toLocaleDateString('en-CA'); days.push({iso, items:c.filter(e=>e.date===iso)}) }
+  return `<div class="cal">${['سبت','أحد','إثنين','ثلاثاء','أربعاء','خميس','جمعة'].map(d=>`<div class="hd">${d}</div>`).join('')}${days.map(d=>`<div class="d${d.items.length?' has':''}"><b>${d.iso.slice(8)}/${d.iso.slice(5,7)}</b>${d.items.map(e=>`<span>${esc(e.title)}</span>`).join('')}</div>`).join('')}</div>` }
+// ------------------------------------------------------------------ projects
+function projects(){
+  const P=S.projects||[]; if(!P.length) return `<h1>المشاريع</h1><p class="sub">كل فيديو بمشروع: بحث، هوكات، سكربت، رندر، تسليم.</p><div class="empty">ما في مشاريع لسا. ابدأ من فكرة أو من الرئيسية.</div>`;
+  const ST={draft:'مسودة',stills:'صور فحص',rendered:'جاهز',delivered:'مسلَّم'};
+  return `<h1>المشاريع</h1><p class="sub">${P.length} مشاريع</p><div class="grid g2">${P.map(p=>{ const v=p.videos.find(x=>!x.includes('-light')&&!x.includes('_cut')&&!/_\d+x\d+/.test(x)), light=p.videos.find(x=>x.includes('-light'));
+   const pic = LIVE&&(light||v)?`<div class="th"><video src="files/${encodeURI(light||v)}#t=1.5" controls playsinline preload="metadata"></video></div>`:p.clip?`<div class="th"><video muted loop playsinline preload="none" poster="${esc(p.poster)}" data-src="${esc(p.clip)}"></video></div>`:LIVE&&p.stills[0]?`<div class="th"><img src="files/${encodeURI(p.stills[0])}" alt=""></div>`:`<div class="th"><div class="ph" style="background:#23262f">لسا ما في صور</div></div>`;
+   return `<div class="card proj">${pic}<div class="bd"><div class="row sp"><h3 dir="ltr">${esc(p.name)}</h3><span class="chip st">${ST[p.status]||esc(p.status)}</span></div>
+   <div class="row" style="margin:8px 0 14px">${chip(p.style)}<span class="chip" dir="ltr">${esc(p.updated.slice(0,10))}</span></div>
+   ${p.reports.map(r=>`<p class="sub" style="font-size:13px;margin:0 0 14px;direction:ltr;text-align:right">${esc(r.split('|').slice(1,5).join('·'))}</p>`).join('')}
+   <div class="row" style="gap:7px"><button class="btn sm" onclick="pAct('render','${p.name}')">رندر</button><button class="btn ghost sm" onclick="pAct('stills','${p.name}')">صور فحص</button><button class="btn ghost sm" onclick="act('hooks-ab',['${p.name}'],'اعمل اختبار 3 هوكات لمشروع ${p.name} (أول 4 ثواني لكل هوك).')">اختبار هوكات</button><button class="btn ghost sm" onclick="pAct('package','${p.name}')">تسليم</button>${v?`<button class="btn ghost sm" onclick="pVar('${encodeURI(v)}')">نسخ المنصات</button>`:''}<button class="btn ghost sm" onclick="act('publish',['${p.name}','--platforms','tiktok,reels,shorts','--via','connector'],'جهّز نشر مشروع ${p.name} على تيك توك وريلز وشورتس بأفضل وقت، وفرجيني الكابشن قبل ما تنشر.')">جهّز للنشر</button></div></div></div>` }).join('')}</div>`;
+}
+function pAct(a,n){ act(a, a==='stills'?[n,'1,5,10,15,20,25']:[n], ({stills:`اعمل صور فحص لمشروع ${n} وشوفها وصلّح أي مشكلة.`, render:`رندر مشروع ${n} كامل مع الفحص، وابعتلي النتيجة.`, package:`جهّز ملفات تسليم مشروع ${n}: الفيديو، النسخة الخفيفة، الغلاف، والبوست.`})[a]) }
+function pVar(v){ act('variants',[decodeURI(v),'--formats','1x1,4x5,16x9'], `اعمل نسخ 1:1 و4:5 و16:9 من الفيديو ${decodeURI(v)} لباقي المنصات.`) }
+// ------------------------------------------------------------------ clients (monthly done-for-you service)
+function clients(){ const C=S.clients||[];
+ return `<h1>العملاء</h1><p class="sub">خدمة الفيديوهات الشهرية: عرض سعر، استبيان بداية، خطة شهرية بموافقة العميل، تقرير آخر الشهر.</p>
+ <div class="card"><div class="row"><input type="text" id="cname" placeholder="اسم العميل (إنجليزي) مثلاً nour-cafe" style="flex:1;min-width:180px"><input type="text" id="cniche" placeholder="النيش: مطاعم، عيادة، متجر…" style="flex:1;min-width:160px">
+ <select id="cvid"><option>12</option><option>16</option><option>20</option></select><input type="number" id="cppv" placeholder="سعر الفيديو" style="width:120px"><input type="text" id="ccur" placeholder="العملة" value="JOD" style="width:80px">
+ <button class="btn" onclick="newClient()">أضف عميل</button></div></div>
+ ${C.length?`<div class="grid g3" style="margin-top:14px">${C.map(c=>`<div class="card"><div class="row" style="justify-content:space-between"><b style="font-size:17px">${esc(c.name)}</b><span class="chip st">${c.status==='active'?'شغّال':'بداية'}</span></div>
+  <p class="sub" style="margin:8px 0">${esc(c.niche)} · ${c.videos} فيديو/شهر · ${esc((c.platforms||[]).join('، '))}</p>
+  <div class="row">${(c.plans||[]).map(m=>`<span class="chip">${esc(m)}</span>`).join('')||'<span class="chip">ما في خطط لسا</span>'}</div>
+  <div class="row" style="margin-top:12px"><button class="btn sm" onclick="act('client',['plan','${c.name}','--create'],'اعمل خطة الشهر الجاي للعميل ${c.name} (${c.videos} فيديو) مع جدول الموافقات، وأنشئ المشاريع.')">خطة الشهر</button>
+  <button class="btn ghost sm" onclick="act('client',['report','${c.name}'],'طلّع تقرير الشهر للعميل ${c.name}.')">تقرير</button></div></div>`).join('')}</div>`:'<div class="empty" style="margin-top:14px">ما في عملاء لسا</div>'}` }
+function newClient(){ const n=$('#cname').value.trim().replace(/\s+/g,'-'), ni=$('#cniche').value.trim(); if(!n||!ni) return toast('اكتب الاسم والنيش');
+ const args=['new',n,'--niche',ni,'--videos',$('#cvid').value]; if($('#cppv').value) args.push('--price-per-video',$('#cppv').value,'--currency',$('#ccur').value||'');
+ act('client',args,`عميل جديد للخدمة الشهرية: ${n} — النيش: ${ni} — ${$('#cvid').value} فيديو بالشهر${$('#cppv').value?` — سعر الفيديو ${$('#cppv').value} ${$('#ccur').value}`:''}. جهّزلي العرض والاستبيان وخطة أول شهر.`) }
+// ------------------------------------------------------------------ styles
+// the 18 looks of the edit montage + 2 screens: pictures are the rows under the styles in strips.jpg
+const LOOKS=[['classic','كلاسيك','كلمات عملاقة ومجسّمات',0],['clean','نظيف','إنت ملء الشاشة وكتابة هادية',1],['cinema','سينمائي','شريطين سود وترجمة هادية',1],['podcast','بودكاست','ستوديو وموجة صوت',1],['doc','وثائقي','صور قديمة على خريطة',1],['magazine','مجلة','أغلفة مجلات وإنت مقصوص',1],['comic','كوميكس','فقاعات ونقط كوميكس',1],['neon','نيون','خطوط مضوية بالليل',1],['split','شاشة مقسومة','إنت بنص والفكرة بنص',1],['board','سبورة','رسم بالقلم خطوة خطوة',0],['words','كلمات طايرة','الكلام نفسه بيتحرك',0],['manuscript','مخطوطة','ورق قديم وذهب وخط',0],['stitch','غُرزة','تطريز على قماش',0],['chat','محادثة','كلامك بيصير محادثة',0],['notebook','دفتر','دفتر مسطّر ورسومات',0],['numbers','أرقام','عدّادات وأعمدة',0],['night','ليل هادي','سما ونجوم وكلام ناعم',0],['dot','النقطة','نقطة بلونك بتمشي بكل المشاهد',0],['laptop','جوّا لابتوب','أي شكل من فوق على شاشة لابتوب',0],['monitor','جوّا شاشة','أي شكل من فوق على شاشة مكتب',0]];
+function looks(){ return `<div class="lk">${LOOKS.map(([k,n,d,v],i)=>`<button type="button" onclick="pickLook(${i})"><span class="lp" style="background-position:${i%4/3*100}% ${(STRIPS.length+(i>>2))/(STRIPS.length+4)*100}%"></span><b>${n}</b><small>${d}</small><em>${v?'بدّه فيديو':'فيديو أو فويس'}</em></button>`).join('')}</div>` }
+function pickLook(i){ const [k,n,,v]=LOOKS[i], scr=i>17; closeView(); modal('انسخ الطلب وابعته لـ Claude', v?'أرفق الفيديو مع الرسالة. هالشكل بدّه فيديو إنت طالع فيه.':'أرفق الفيديو أو الفويس مع الرسالة.', `منتجلي هالتسجيل بستايل edit، ${scr?`${n} (--screen ${k})`:`بشكل «${n}» (--look ${k})`}.\nالألوان: اسألني عنها قبل ما تبدا.\n${scr?'الشكل جوّا الشاشة: اعرضلي الأشكال المناسبة لتسجيلي وخليني أختار.\n':''}صحّح الكلام معي قبل الرندر.`) }
+function styles(){ const L=S.styles||[]; return `<h1>الستايلات</h1><p class="sub">${L.length} ستايل. المقاطع فيديوهات حقيقية طالعة من المختبر. ستايل الذكاء الاصطناعي لسا ما إله مثال. اضغط على أي واحد لتشوف لقطاته.</p>${L.some(x=>x.key==='edit')?`<div class="row" style="margin:-6px 0 20px"><button class="btn ghost" onclick="$('#looks').scrollIntoView({behavior:'smooth'})">18 شكل لمونتاج تسجيلك</button></div>`:''}
+ <div class="sg">${L.map(x=>{ const e=EX[x.key]||['',x.what,x.when]; return `<article class="sc"><button class="open" onclick="viewStyle('${x.key}')" aria-label="شوف ستايل ${STYLE_AR[x.key]||x.key}"><div style="position:relative">${thumb(x.key,1)}${x.key==='ai'?'':`<span class="pl">${esc(e[0])}</span>`}</div></button><h3>${STYLE_AR[x.key]||esc(x.key)}</h3><p>${esc(e[1])}</p><button class="btn ghost sm" onclick="useStyle('${x.key}')">ابدأ مشروع</button></article>` }).join('')}</div>${L.some(x=>x.key==='edit')?`<h2 id="looks">18 شكل لمونتاج تسجيلك</h2><p class="sub">نفس الفويس بكل شكل، وأي واحد بينعرض كمان جوّا لابتوب أو شاشة. اضغط على شكل لتنسخ الطلب. المقدّم بالصور مرسوم، ومكانه بيجي فيديوك.</p>${looks()}`:''}` }
+function useStyle(k){ closeView(); PICK=k; TAB='home'; render(); setTimeout(()=>{ const e=$('#pname'); e.scrollIntoView({block:'center'}); e.focus() },60) }
+function viewStyle(k){ $('#vbox').classList.remove('wide'); const e=EX[k]||['','',''];
+ $('#vbox').innerHTML=`${thumb(k,1)}<div><div class="row sp"><h2 style="margin:0;font-size:24px">${STYLE_AR[k]||esc(k)}</h2><button class="btn ghost sm" onclick="closeView()">إغلاق</button></div><p style="margin:8px 0 18px">${esc(e[1])}</p>
+ ${k==='ai'?`<p class="sub">هالستايل بيحتاج مقاطع من أداة توليد (Higgsfield، Kling، Veo…). المختبر بيكتب البرومبتات وبيجمّع النتيجة. لما تعمل أول فيديو، بيظهر بالمشاريع.</p>`:`<h3>${esc(e[0])}</h3><div class="strip" role="img" aria-label="أربع لقطات من فيديو ${esc(e[0])}" style="margin:10px 0 18px;background-image:url(media/strips.jpg);background-position:0 ${STRIPS.indexOf(k)/(STRIPS.length+4)*100}%"></div>`}${k==='edit'?`<h3>اختار الشكل</h3>${looks()}`:''}
+ <h3>الأنسب لـ</h3><p style="margin:4px 0 20px">${esc(e[2])}</p><button class="btn" onclick="useStyle('${k}')">ابدأ مشروع بهالستايل</button></div>`;
+ $('#view').style.display='flex'; const v=$('#vbox video'); if(v){ v.src=v.dataset.src; v.play().catch(()=>{}) } }
+function closeView(){ setTimeout(()=>$('#vbox').classList.remove('wide'),0); const v=$('#vbox video'); if(v) v.pause(); $('#view').style.display='none' }
+$('#view').onclick = e=>{ if(e.target.id==='view') closeView() }; addEventListener('keydown', e=>{ if(e.key==='Escape'){ closeView(); closeModal() } });
+// ------------------------------------------------------------------ brand
+const FONTS=['Cairo-900','Tajawal-900','Lalezar-400','Marhey-700','ReemKufi-700','Amiri-700','ArefRuqaa-700'];
+function brand(){ const b=S.brand||{};
+ const f=(k,l,type='text',ph='')=>`<label class="f">${l}<input type="${type}" ${k==='handle'?'dir="ltr" style="text-align:right"':''} data-b="${k}" value="${esc(b[k]??'')}" placeholder="${esc(ph)}" oninput="bp()"></label>`;
+ const c=(k,l)=>`<label class="f">${l}<div class="row"><input type="color" data-b="${k}" value="${esc(b[k]||'#ffd23f')}" oninput="bp()" style="width:48px;height:40px;padding:2px;border-radius:10px;background:none;border:1px solid var(--line)"><span class="chip" dir="ltr">${esc(b[k]||'')}</span></div></label>`;
+ return `<h1>البراند</h1><p class="sub">هوية قناتك — كل الستايلات بتقرأها: الألوان، الخط، العلامة المائية، والخاتمة.</p>
+ <div class="grid g2"><div class="card grid" style="gap:14px">
+  <div><label class="up"><input type="file" accept="image/png,image/jpeg,image/webp,image/svg+xml" onchange="pickLogo(this)"><span class="pv" id="lpv"></span><span><b>${logoSrc()?'غيّر اللوغو':'ارفع اللوغو'}</b>PNG أو SVG أو JPG، وبيظهر على كل الفيديوهات</span></label>
+   <div class="row" style="margin-top:8px;gap:16px"><label class="row" style="gap:8px"><input type="checkbox" id="lclean" onchange="setLogo()" style="width:20px;height:20px">شيل الخلفية البيضا</label>${logoSrc()?'<button class="btn ghost sm" onclick="dropLogo()">احذف اللوغو</button>':''}</div></div>
+  <label class="f">وين بيظهر اللوغو<select data-b="logo_use" onchange="bp()">${[['both','طول الفيديو وبالخاتمة'],['watermark','طول الفيديو بس'],['outro','بالخاتمة بس']].map(([v,l])=>`<option value="${v}" ${(b.logo_use||'both')===v?'selected':''}>${l}</option>`).join('')}</select></label>
+  <label class="f">خلفية اللوغو<select data-b="logo_plate" onchange="bp()"><option value="off">بدون</option><option value="on" ${b.logo_plate==='on'?'selected':''}>لوحة بيضا (للوغو الغامق)</option></select></label>
+  ${f('channel','اسم القناة','text','اسم قناتك')}${f('handle','اليوزر','text','@your.handle')}
+  <div class="grid g2">${c('accent','اللون الأساسي')}${c('accent2','اللون الثاني')}${c('bg','لون الخلفية')}${c('text','لون النص')}</div>
+  <label class="f">خط الكابشن<select data-b="caption_font" onchange="bp()">${FONTS.map(x=>`<option ${b.caption_font===x?'selected':''}>${x}</option>`).join('')}</select></label>
+  <label class="f">خط العناوين<select data-b="title_font" onchange="bp()">${FONTS.map(x=>`<option ${b.title_font===x?'selected':''}>${x}</option>`).join('')}</select></label>
+  <div class="grid g2"><label class="f">العلامة المائية<select data-b="watermark" onchange="bp()"><option value="on" ${b.watermark!=='off'?'selected':''}>ظاهرة</option><option value="off" ${b.watermark==='off'?'selected':''}>مخفية</option></select></label>
+  <label class="f">مكانها<select data-b="watermark_pos" onchange="bp()">${[['top-left','فوق يسار'],['top-right','فوق يمين'],['bottom-left','تحت يسار']].map(([v,l])=>`<option value="${v}" ${b.watermark_pos===v?'selected':''}>${l}</option>`).join('')}</select></label></div>
+  ${f('outro','جملة الخاتمة','text','تابع للمزيد')}${f('cta','نص زر التفاعل','text','اكتب رأيك بالتعليقات')}
+  <div class="row"><button class="btn" onclick="saveBrand()">حفظ البراند</button></div></div>
+  <div class="card"><div class="phone" id="phone"></div><p class="sub" style="text-align:center;margin-top:12px">معاينة مباشرة</p></div></div>` }
+function readForm(attr){ const o={}; document.querySelectorAll(`[data-${attr}]`).forEach(e=>{ o[e.dataset[attr]] = e.type==='checkbox'?e.checked:e.type==='number'?Number(e.value):e.value }); return o }
+function bp(){ const b={...S.brand,...readForm('b')}; const ph=$('#phone'); if(!ph) return; const fam = x => (x||'Cairo-900').split('-')[0];
+ document.querySelectorAll('[data-b]').forEach(e=>{ if(e.type==='color') e.nextElementSibling.textContent=e.value });
+ ph.style.background=`radial-gradient(120% 70% at 50% 30%, ${b.bg||'#0b0d14'}, ${b.bg||'#0b0d14'})`;
+ ph.innerHTML = `${b.watermark!=='off'?`<div class="wm" dir="ltr" style="color:${b.text||'#fff'};${(b.watermark_pos||'top-left').includes('right')?'left:auto;right:14px':''};${(b.watermark_pos||'').includes('bottom')?'top:auto;bottom:14px':''}">${logoSrc()&&b.logo_use!=='outro'?`<img src="${esc(logoSrc())}" alt="" style="max-width:62px;max-height:34px;${b.logo_plate==='on'?'background:#fff;border-radius:7px;padding:4px':''}">`:esc(b.handle||'@your.handle')}</div>`:''}
+  ${logoSrc()&&b.logo_use!=='watermark'?`<img src="${esc(logoSrc())}" alt="" style="position:absolute;bottom:15.5%;left:50%;transform:translateX(-50%);max-width:84px;max-height:36px;${b.logo_plate==='on'?'background:#fff;border-radius:7px;padding:4px':''}">`:''}
+  <div class="big" style="color:${b.accent||'#ffd23f'};">100,000</div><div style="position:absolute;top:40%;inset-inline:0;text-align:center;color:${b.text||'#fff'};font-weight:700">دقة كل يوم</div>
+  <div class="cap" style="color:${b.text||'#fff'}">قلبك بيدق <mark style="background:${b.accent||'#ffd23f'};color:#111">100,000 مرة</mark> كل يوم</div>
+  <div style="position:absolute;inset:auto 18px 8% 18px;background:${b.accent||'#ffd23f'};color:#111;border-radius:10px;padding:8px;text-align:center;font-weight:900;font-size:13px">${esc(b.outro||'تابع للمزيد')}</div>`; }
+async function saveBrand(){ const b={...S.brand,...readForm('b')}; S.brand=b; applyBrand();
+ if(LIVE){ await api('/api/brand', b); toast('انحفظ البراند ✓') } else { await put('panel/brand', b); if(DB) toast('انحفظ، وClaude بيقدر يقرأه ✓'); else modal('انسخ وابعت لـ Claude','بيحدّث ملف brand.json بالمختبر.', 'حدّث البراند تبع المختبر بهالإعدادات:\n'+JSON.stringify({...b,logo_data:undefined}, null, 1)) } }
+// ------------------------------------------------------------------ stats
+const PF={reels:'إنستغرام',tiktok:'تيك توك',shorts:'يوتيوب',facebook:'فيسبوك'}, WD=['الأحد','الإثنين','الثلاثاء','الأربعاء','الخميس','الجمعة','السبت'], CUT={hour:'وقت النشر',day:'يوم النشر',length:'طول الفيديو',title:'شكل العنوان'};
+const med=a=>{ a=[...a].sort((x,y)=>x-y); const m=a.length>>1; return a.length%2?a[m]:(a[m-1]+a[m])/2 }, F0=x=>Math.round(x).toLocaleString('en');
+// same rules as lab/pages.py analyse()
+function groupsOf(p){ const g={}, t=p.posted_at||'', ti=p.title||'', d=+p.duration||0, x=t?new Date(t):null; if(t.length>=16&&t.slice(11,16)!=='00:00'){ const h=x.getHours(); g.hour=h>=5&&h<12?'الصبح (5–11)':h>=12&&h<17?'الظهر (12–4)':h>=17&&h<22?'المسا (5–9)':'الليل (10–4)' } if(x&&!isNaN(x)) g.day=WD[(t.length<=10?new Date(t+'T12:00'):x).getDay()]; if(d) g.length=d<15?'أقل من 15 ث':d<30?'15–30 ث':d<=60?'30–60 ث':'أكثر من دقيقة'; g.title=/[؟?]|^(ليش|كيف|شو|مين|وين|لماذا|هل)(\s|$)/.test(ti)?'سؤال':/[\d٠-٩]/.test(ti)?'فيه رقم':'جملة عادية'; return g }
+function analyse(posts){ const v=p=>+p.views||0, P=(posts||[]).filter(p=>v(p)>0).sort((a,b)=>(a.posted_at||'')<(b.posted_at||'')?-1:1), n=P.length; if(!n) return {n:0}; const m=med(P.map(v)), eng=med(P.map(p=>((+p.likes||0)+(+p.comments||0)+(+p.shares||0))/v(p)*100)), G={}; P.forEach(p=>Object.entries(groupsOf(p)).forEach(([k,x])=>{ ((G[k]=G[k]||{})[x]=G[k][x]||[]).push(v(p)) }));
+  const cuts={}; Object.entries(G).forEach(([k,g])=>cuts[k]=Object.entries(g).map(([name,l])=>({name,n:l.length,median:med(l),lift:med(l)/m})).sort((a,b)=>b.median-a.median)); const D=P.filter(p=>p.posted_at), a=D.slice(-10), b=D.slice(-20,-10), trend=a.length===10&&b.length>=5?med(a.map(v))/med(b.map(v)):null, top=[...P].sort((x,y)=>v(y)-v(x)), tips=[];
+  ['hour','day','length','title'].forEach(k=>{ const r=(cuts[k]||[]).filter(x=>x.n>=3); if(r.length>1&&r[0].lift>=1.25) tips.push(`${CUT[k]}: «${r[0].name}» وسيطه ${r[0].lift.toFixed(1)}× وسيط الصفحة (${r[0].n} فيديو). جرّبه بـ 3 فيديوهات جاية.`) });
+  const hits=top.filter(p=>v(p)>=2*m).slice(0,3); if(hits.length) tips.push('اعمل جزء ثاني من: '+hits.map(p=>`«${(p.title||'بدون عنوان').slice(0,50)}»`).join('، ')+'.'); if(trend!==null&&trend<.75) tips.push('آخر 10 فيديوهات أضعف من يلي قبلهم. غيّر الهوك وجرّب اختبار A/B/C.'); if(n<10) tips.push(`العينة صغيرة (${n} فيديو)، فخذ النتائج كإشارة مش كقاعدة.`); else if(!tips.length) tips.push('ما في فرق واضح بين المجموعات لسا. جرّب تغيّر شي واحد كل مرة: الوقت أو الطول أو الهوك.');
+  return {n,median:m,total:P.reduce((s,p)=>s+v(p),0),engagement:eng,trend,top:top.slice(0,5),cuts,tips} }
+const COLS_IN={title:['title','video title','description','caption','post','content','العنوان','الوصف','الفيديو'],posted_at:['posted_at','publish time','video publish time','date','post time','published','create time','posted','وقت النشر','التاريخ'],views:['views','video views','view count','plays','المشاهدات','مشاهدات'],likes:['likes','like count','reactions','لايك','الإعجابات','إعجابات'],comments:['comments','comments added','التعليقات','تعليقات'],shares:['shares','sharing','المشاركات','شير'],saves:['saves','saved','favorites','الحفظ'],duration:['duration','duration (sec)','length','المدة'],url:['url','link','permalink','post link','video link','الرابط']};
+function parseTable(t){ t=t.replace(/^\ufeff/,''); const h0=t.split('\n')[0], sep=[',',';','\t'].sort((a,b)=>h0.split(b).length-h0.split(a).length)[0], R=[]; let r=[],c='',q=false; for(let i=0;i<t.length;i++){ const x=t[i]; if(q){ if(x==='"'){ if(t[i+1]==='"'){ c+='"'; i++ } else q=false } else c+=x } else if(x==='"') q=true; else if(x===sep){ r.push(c); c='' } else if(x==='\n'){ r.push(c.replace(/\r$/,'')); R.push(r); r=[]; c='' } else c+=x } if(c||r.length){ r.push(c.replace(/\r$/,'')); R.push(r) }
+  const h=R[0].map(x=>x.trim().toLowerCase()), ix={}; Object.entries(COLS_IN).forEach(([k,al])=>{ const a=al.find(a=>h.includes(a)); ix[k]=a?h.indexOf(a):-1 }); if(ix.views<0) throw new Error('ما لقيت عمود المشاهدات بالملف');
+  const num=s=>{ s=String(s||'').trim().replace(/[,%]/g,'').replace(/[٠-٩]/g,d=>'٠١٢٣٤٥٦٧٨٩'.indexOf(d)); if(s.includes(':')) return s.split(':').reduce((a,x)=>a*60+(+x||0),0); const m=s.match(/^([\d.]+)\s*([km]?)/i); return m?+m[1]*({k:1e3,m:1e6}[m[2].toLowerCase()]||1):0 }, when=s=>{ s=String(s||'').trim(); if(!s) return ''; if(/^\d{4}-\d\d-\d\d/.test(s)) return s.replace(' ','T'); const d=new Date(s); if(isNaN(d)) return ''; const z=x=>String(x).padStart(2,'0'); return `${d.getFullYear()}-${z(d.getMonth()+1)}-${z(d.getDate())}T${z(d.getHours())}:${z(d.getMinutes())}` };
+  return R.slice(1).filter(r=>r.some(Boolean)).map(r=>{ const g=k=>ix[k]>=0?r[ix[k]]||'':'', o={title:g('title').slice(0,160),posted_at:when(g('posted_at')),url:g('url')}; ['views','likes','comments','shares','saves','duration'].forEach(k=>{ if(ix[k]>=0) o[k]=num(g(k)) }); return o }).filter(o=>!/^(total|المجموع)$/i.test(o.title.trim())) }
+const dueDays=p=>{ if(!p.data||!p.data.updated) return 0; return Math.ceil((new Date(p.data.updated).getTime()+p.every*864e5-Date.now())/864e5) };
+function savePages(){ if(!LIVE) put('panel/pages',{list:S.pages.map(({id,platform,handle,every,added})=>({id,platform,handle,every,added}))}) }
+async function addPage(){ const pf=$('#gpf').value, h=$('#gh').value.trim(), every=+$('#gev').value; if(!h) return toast('اكتب اليوزر أو الرابط'); if(LIVE){ try{ await api('/api/page',{op:'add',platform:pf,handle:h,every}); await load(); toast('انربطت الصفحة ✓') }catch(e){ toast(e.message) } return }
+  const u=h.split('?')[0].replace(/\/+$/,'').split('/').pop().replace(/^@/,''), id=pf+'-'+(u.replace(/[^A-Za-z0-9_-]/g,'-').replace(/^-+|-+$/g,'')||'page'); S.pages=(S.pages||[]).filter(p=>p.id!==id); S.pages.push({id,platform:pf,handle:'@'+u,every,added:new Date().toLocaleDateString('en-CA'),data:null,history:[]}); savePages(); render(); toast('انضافت الصفحة ✓') }
+async function dropPage(id){ if(LIVE) await api('/api/page',{op:'remove',id}); S.pages=S.pages.filter(p=>p.id!==id); savePages(); render() }
+async function pageFile(id,inp){ const f=inp.files[0]; if(!f) return; try{ if(LIVE){ const r=await api('/api/upload',{kind:'numbers',name:f.name,id,data:await b64(f)}); await load(); return toast(`${r.rows} فيديو ✓`) }
+   const posts=parseTable(await f.text()), p=S.pages.find(x=>x.id===id), now=new Date().toISOString(); if(!posts.length) throw new Error('الملف فاضي'); posts.sort((a,b)=>(b.posted_at||'')<(a.posted_at||'')?-1:1); p.data={updated:now,source:'file',followers:(p.data||{}).followers||0,posts:posts.slice(0,400)}; p.history=[...(p.history||[]).filter(h=>h.date!==now.slice(0,10)),{date:now.slice(0,10),followers:p.data.followers,posts:posts.length,views:posts.reduce((s,x)=>s+(+x.views||0),0)}].slice(-200); put('pagedata/'+id,{data:p.data,history:p.history}); render(); toast(`${posts.length} فيديو ✓`) }catch(e){ toast(e.message||'ما قدرت أقرأ الملف') } }
+async function saveKey(k){ const i=$('#key_'+k); if(!i.value.trim()) return toast('الصق المفتاح'); try{ await api('/api/secret',{k,v:i.value}); i.value=''; toast('انحفظ على جهازك بس ✓'); load() }catch(e){ toast(e.message) } }
+function pageCard(p){ const A=p.data?analyse(p.data.posts):null, d=dueDays(p), H=p.history||[], pv=H.length>1?H[H.length-2]:null, kn={shorts:'youtube',reels:'instagram',tiktok:'tiktok'}[p.platform];
+  const top=`<div class="hd"><h2><bdi dir="ltr">${esc(p.handle)}</bdi></h2><span class="chip">${PF[p.platform]||esc(p.platform)}</span><span class="chip st">${!p.data?'بانتظار الأرقام':d<=0?'صار وقت التحديث':'التحديث الجاي بعد '+d+' يوم'}</span></div>`;
+  const btn=`<div class="row"><label class="btn ${p.data&&d>0?'ghost':''}"><input type="file" accept=".csv,.tsv,.txt,text/csv" hidden onchange="pageFile('${p.id}',this)">ارفع ملف الأرقام</label>${LIVE?(p.api?`<button class="btn ghost" onclick="act('page',['sync','${p.id}'],'')">حدّث الآن</button>`:''):`<button class="btn ghost" onclick="modal('لقطة شاشة بدل الملف','أرفق لقطات من شاشة الإحصائيات مع هالرسالة.','هاي لقطات من إحصائيات صفحتي ${esc(p.handle)} على ${PF[p.platform]}. اقرأ الأرقام، فرجيني ياها، وبعد ما أوافق احفظها باللوحة (pagedata/${p.id}) وحلّلها.')">من لقطة شاشة</button>`}<button class="btn ghost" onclick="dropPage('${p.id}')">إزالة</button></div>`;
+  if(!A||!A.n) return `<div class="card pg">${top}<p class="sub" style="margin:0">نزّل ملف الإحصائيات من ${ {reels:'Meta Business Suite (الإحصائيات ثم المحتوى ثم تصدير)',tiktok:'TikTok Studio (التحليلات ثم تنزيل البيانات)',shorts:'YouTube Studio (الإحصاءات ثم الوضع المتقدّم ثم تصدير)',facebook:'Meta Business Suite (الإحصائيات ثم المحتوى ثم تصدير)'}[p.platform]} وارفعه هون.</p>${btn}</div>`;
+  return `<div class="card pg">${top}<div class="nums"><div><b>${F0(A.median)}</b><span>وسيط المشاهدات</span></div><div><b>${F0(A.total)}</b><span>مجموع ${A.n} فيديو</span></div><div><b>${A.engagement.toFixed(1)}%</b><span>وسيط التفاعل</span></div><div><b dir="ltr">${A.trend?(A.trend>=1?'+':'−')+Math.abs(Math.round((A.trend-1)*100))+'%':p.data.followers?F0(p.data.followers):'—'}</b><span>${A.trend?'آخر 10 مقابل يلي قبلهم':p.data.followers?'متابع':'بدها 15 فيديو للمقارنة'}</span></div></div>
+   <div><h3 style="margin-bottom:10px">شو نعمل</h3><ul class="tips">${A.tips.map(t=>`<li>${esc(t)}</li>`).join('')}</ul></div>
+   <div class="grid g2" style="gap:26px 34px">${['hour','day','length','title'].filter(k=>A.cuts[k]&&A.cuts[k].length>1).map(k=>{ const mx=Math.max(...A.cuts[k].map(x=>x.median)); return `<div class="cut"><h3>${CUT[k]}</h3>${A.cuts[k].map(x=>`<div class="b${x.n<3?' few':''}" title="${x.n} فيديو، وسيط ${F0(x.median)}"><span>${esc(x.name)}</span><i style="width:${x.median/mx*100}%"></i><span>${F0(x.median)}</span></div>`).join('')}</div>` }).join('')}</div>
+   <div class="scroll"><table><tr><th>الأقوى</th><th>مشاهدات</th></tr>${A.top.map(t=>`<tr><td>${/^https:\/\//.test(t.url||'')?`<a href="${esc(t.url)}" target="_blank" rel="noopener" style="color:inherit">${esc(t.title||'بدون عنوان')}</a>`:esc(t.title||'بدون عنوان')}</td><td>${F0(+t.views)}</td></tr>`).join('')}</table></div>${btn}</div>` }
+function stats(){ const P=S.pages||[]; const rows=S.insights||[];
+ const agg=k=>{ const m={}; rows.forEach(r=>{ const key=r[k]||'—'; (m[key]=m[key]||[]).push(Number(r.views)||0) }); return Object.entries(m).map(([k,v])=>[k, v.reduce((a,b)=>a+b,0)/v.length]).sort((a,b)=>b[1]-a[1]) };
+ const bars=(t,k)=>{ const a=agg(k); const mx=Math.max(1,...a.map(x=>x[1])); return `<div class="card bars"><b>${t}</b>${a.length?a.map(([n,v])=>`<div class="b"><span>${esc(STYLE_AR[n]||n)}</span><i style="width:${v/mx*100}%"></i><span>${Math.round(v).toLocaleString('en')}</span></div>`).join(''):'<p class="sub">ما في بيانات</p>'}</div>` };
+ return `<h1>صفحاتي</h1><p class="sub">أضف صفحاتك، واللوحة بتطلّعلك أحسن وقت وطول وعنوان من أرقامك إنت، وبتذكّرك لما يصير وقت التحديث.</p>
+ <div class="card"><div class="row"><select id="gpf" aria-label="المنصة">${Object.entries(PF).map(([k,l])=>`<option value="${k}">${l}</option>`).join('')}</select><input type="text" id="gh" dir="ltr" aria-label="اليوزر أو الرابط" placeholder="@username" style="flex:1 1 200px"><select id="gev" aria-label="كل قديش"><option value="7">كل أسبوع</option><option value="1">كل يوم</option><option value="3">كل 3 أيام</option><option value="30">كل شهر</option></select><button class="btn" onclick="addPage()">أضف الصفحة</button></div></div>
+ <div class="grid" style="margin-top:16px;gap:16px">${P.map(pageCard).join('')||'<div class="empty">ما في صفحات لسا</div>'}</div>
+ <h2>تحديث لحاله</h2>${LIVE?`<div class="card grid" style="gap:14px"><p class="sub" style="margin:0">مفاتيح رسمية من المنصات. بتنحفظ على جهازك بس، وما بتطلع بأي نسخة من اللوحة. طول ما اللوحة شغّالة، كل صفحة إلها مفتاح بتتحدّث بموعدها.</p>${[['youtube','YouTube Data API key','بيكفي لأي قناة عامة'],['instagram','Instagram access token','لحساب بزنس أو كرييتر'],['tiktok','TikTok access token','بيحتاج تطبيق مطوّر موافَق عليه']].map(([k,l,h])=>`<label class="f"><span dir="ltr" style="text-align:right">${l}</span><div class="row"><input type="password" id="key_${k}" autocomplete="off" dir="ltr" style="flex:1 1 220px"><button class="btn ghost" onclick="saveKey('${k}')">حفظ</button><span style="font-size:14px;color:var(--mute)">${h}</span></div></label>`).join('')}</div>`:`<div class="card"><p class="sub" style="margin:0">هالنسخة بتحلّل الأرقام يلي بترفعها، وما بتطلب كلمة سر ولا مفتاح. للتحديث لحاله: شغّل اللوحة من جهازك (<bdi dir="ltr">python3 lab.py panel</bdi>) وحط مفتاح المنصة الرسمي.</p></div>`}
+ <h2>سجل التجارب</h2><p class="sub">أي ستايل وهوك استعملت بكل فيديو. المختبر بيتعلّم منه.</p><div class="grid g2">${bars('متوسط المشاهدات حسب الستايل','style')}${bars('متوسط المشاهدات حسب نوع الهوك','hook')}</div>
+ <div class="card" style="overflow-x:auto;max-width:100%;margin-top:16px"><table><tr><th>الفيديو</th><th>المنصة</th><th>الستايل</th><th>الهوك</th><th>مشاهدات</th><th>إكمال %</th><th>لايك</th><th>شير</th><th>ملاحظة</th><th></th></tr>
+ ${rows.map((r,i)=>`<tr>${['title','platform','style','hook','views','completion','likes','shares','note'].map(k=>`<td><input type="text" value="${esc(r[k]??'')}" onchange="S.insights[${i}]['${k}']=this.value"></td>`).join('')}<td><button class="btn ghost sm" onclick="S.insights.splice(${i},1);render()">✕</button></td></tr>`).join('')}</table>
+ <div class="row" style="margin-top:12px"><button class="btn ghost" onclick="(S.insights=S.insights||[]).push({platform:'tiktok'});render()">أضف صف</button><button class="btn" onclick="saveIns()">حفظ</button></div></div>` }
+async function saveIns(){ if(LIVE){ await api('/api/insights', S.insights); toast('انحفظ ✓') } else { await put('panel/insights', {rows:S.insights}); if(DB) toast('انحفظ ✓'); else modal('انسخ وابعت لـ Claude','بيضيف الأرقام لسجل التعلّم تبع المختبر.', 'حدّث سجل التحليلات تبع المختبر:\n'+JSON.stringify(S.insights, null, 1)) } }
+// ------------------------------------------------------------------ settings
+function settings(){ const s=S.settings||{};
+ const sel=(k,l,opts)=>`<label class="f">${l}<select data-s="${k}">${opts.map(([v,t])=>`<option value="${v}" ${String(s[k])===String(v)?'selected':''}>${t}</option>`).join('')}</select></label>`;
+ return `<h1>الإعدادات</h1><p class="sub">الإعدادات الافتراضية لكل فيديو جديد.</p><div class="card grid g2" style="gap:16px">
+  ${sel('default_style','الستايل الافتراضي',(S.styles||[]).map(x=>[x.key,STYLE_AR[x.key]||x.key]))}
+  ${sel('dialect','لهجة الكابشن',[['levantine','شامي'],['gulf','خليجي'],['egyptian','مصري'],['msa','فصحى'],['maghrebi','مغاربي']])}
+  ${sel('caption_style','شكل الكابشن',[['pop','كلمة كلمة (pop)'],['karaoke','كاريوكي'],['clean','هادئ']])}
+  ${sel('voice','التعليق الصوتي',[['none','بدون (صامت/موسيقى)'],['user','صوتي أنا'],['tts','صوت مولّد (إذا متصل)']])}
+  <label class="f">فيديوهات بالأسبوع<input type="number" data-s="per_week" value="${s.per_week??5}" min="1" max="21"></label>
+  <label class="f">أقصى حجم (MB)<input type="number" data-s="max_mb" value="${s.max_mb??90}" min="20" max="500"></label>
+  ${sel('fps','الفريمات',[[30,'30'],[60,'60']])}
+  <label class="f">المنصات<input type="text" data-s="platforms_text" value="${esc((s.platforms||[]).join(', '))}"></label>
+  <div class="row"><button class="btn" onclick="saveSet()">حفظ</button></div></div>` }
+async function saveSet(){ const f=readForm('s'); f.platforms=(f.platforms_text||'').split(',').map(x=>x.trim()).filter(Boolean); delete f.platforms_text; S.settings={...S.settings,...f};
+ if(LIVE){ await api('/api/settings', S.settings); toast('انحفظ ✓') } else { await put('panel/settings', S.settings); if(DB) toast('انحفظ ✓'); else modal('انسخ وابعت لـ Claude','بيحدّث إعدادات المختبر.', 'حدّث إعدادات المختبر:\n'+JSON.stringify(S.settings, null, 1)) } }
+let VIO; function after(){ if(TAB==='brand'){ showLogo(); bp() } if(VIO) VIO.disconnect(); const calm=matchMedia('(prefers-reduced-motion: reduce)').matches;
+  VIO=new IntersectionObserver(es=>es.forEach(({target:v,isIntersecting:on})=>{ if(on){ if(!v.src) v.src=v.dataset.src; if(!calm) v.play().catch(()=>{}) } else v.pause() }),{threshold:.35}); document.querySelectorAll('main video[data-src]').forEach(v=>VIO.observe(v)) }
+load().catch(e=>{ $('#main').innerHTML = `<div class="empty">ما قدرت أحمّل البيانات: ${esc(e.message)}</div>` });
+</script>
+</body>
+</html>

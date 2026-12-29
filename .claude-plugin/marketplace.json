@@ -1,0 +1,14 @@
+{
+  "name": "viral-lab",
+  "description": "Viral Lab, an Arabic-first short video studio for Claude",
+  "owner": {
+    "name": "Ahmad Albarghash"
+  },
+  "plugins": [
+    {
+      "name": "viral-lab-basic",
+      "source": "./",
+      "description": "Arabic-first studio for short videos in 8 visual styles (free Basic edition)"
+    }
+  ]
+}
